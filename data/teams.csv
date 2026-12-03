@@ -1,0 +1,6 @@
+teamId,name,members,animalCategories,skills,equipment,status,maxIncidents
+T001,Aerial Avian Unit,Nimal Perera;Kasun Silva,BIRD,bird-handling;first-aid,ladder;climbing equipment;animal carrier;net,AVAILABLE,2
+T002,Reptile Response,Dilani Fernando;Ruwan Jayasuriya,REPTILE;AMPHIBIAN,reptile-handling;amphibian-handling;first-aid,snake tongs;animal carrier;gloves,AVAILABLE,2
+T003,Mammal Rescue Alpha,Amal Wickrama;Sithara Rao;Nuwan Dias,MAMMAL,mammal-handling;first-aid,animal carrier;net;gloves;catch pole,AVAILABLE,2
+T004,Rooftop Specialists,Chamari Silva;Pradeep Kumar,BIRD;MAMMAL,bird-handling;mammal-handling;first-aid,ladder;climbing equipment;harness;animal carrier,AVAILABLE,1
+T005,General Wildlife Team,Lakmal Bandara;Ishara Perera,BIRD;REPTILE;MAMMAL;AMPHIBIAN,bird-handling;reptile-handling;mammal-handling;amphibian-handling;first-aid,animal carrier;gloves;net,UNAVAILABLE,3
