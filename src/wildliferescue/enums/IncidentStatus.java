@@ -1,72 +1,38 @@
 package wildliferescue.enums;
 
-import java.util.ArrayList;
-import java.util.List;
-import wildliferescue.exception.InvalidDataException;
+import java.util.EnumSet;
+import java.util.Locale;
+import java.util.Set;
+import wildliferescue.exception.ErrorType;
+import wildliferescue.exception.ValidationException;
 
+/** Life-cycle of a rescue incident. */
 public enum IncidentStatus {
-    PENDING_ASSIGNMENT("Pending Assignment"),
-    ASSIGNED("Assigned"),
-    IN_PROGRESS("In Progress"),
-    COMPLETED("Completed");
+    REPORTED, PENDING_ASSIGNMENT, ASSIGNED, IN_PROGRESS, COMPLETED;
 
-    private final String displayName;
-
-    private IncidentStatus(String displayName) {
-        this.displayName = displayName;
-    }
-
-    public String getDisplayName() {
-        return this.displayName;
-    }
-
-    public boolean isCompleted() {
-        return this == COMPLETED;
-    }
-
-    public boolean canTransitionTo(IncidentStatus next) {
-        switch (this.ordinal()) {
-            case 1 -> {
-                return next == IN_PROGRESS || next == COMPLETED;
-            }
-            case 2 -> {
-                return next == COMPLETED;
-            }
-            default -> {
-                return false;
-            }
+    /** Statuses this status may legally move to. */
+    public Set<IncidentStatus> nextStatuses() {
+        switch (this) {
+            case REPORTED:           return EnumSet.of(PENDING_ASSIGNMENT, ASSIGNED);
+            case PENDING_ASSIGNMENT: return EnumSet.of(ASSIGNED);
+            case ASSIGNED:           return EnumSet.of(IN_PROGRESS, COMPLETED);
+            case IN_PROGRESS:        return EnumSet.of(COMPLETED);
+            default:                 return EnumSet.noneOf(IncidentStatus.class);
         }
     }
 
-    public List<IncidentStatus> getAllowedNextStatuses() {
-        List<IncidentStatus> allowed = new ArrayList();
+    public boolean canMoveTo(IncidentStatus next) { return nextStatuses().contains(next); }
+    /** True while the incident still needs a team. */
+    public boolean isPending() { return this == REPORTED || this == PENDING_ASSIGNMENT; }
+    /** True while a team is working on the incident. */
+    public boolean isActive() { return this == ASSIGNED || this == IN_PROGRESS; }
 
-        for(IncidentStatus status : values()) {
-            if (this.canTransitionTo(status)) {
-                allowed.add(status);
-            }
+    public static IncidentStatus fromString(String text) throws ValidationException {
+        if (text == null || text.trim().isEmpty()) throw new ValidationException(ErrorType.INVALID_STATUS, "Status is required.");
+        try {
+            return valueOf(text.trim().toUpperCase(Locale.ROOT).replace(' ', '_').replace('-', '_'));
+        } catch (IllegalArgumentException e) {
+            throw new ValidationException(ErrorType.INVALID_STATUS, "Unknown incident status '" + text.trim() + "'.");
         }
-
-        return allowed;
-    }
-
-    public static IncidentStatus fromString(String text) throws InvalidDataException {
-        if (text != null && !text.trim().isEmpty()) {
-            String normalised = text.trim().toUpperCase().replace(' ', '_');
-
-            for(IncidentStatus status : values()) {
-                if (status.name().equals(normalised)) {
-                    return status;
-                }
-            }
-
-            throw new InvalidDataException("Invalid incident status '" + text.trim() + "'.");
-        } else {
-            throw new InvalidDataException("Incident status is missing.");
-        }
-    }
-
-    public String toString() {
-        return this.displayName;
     }
 }

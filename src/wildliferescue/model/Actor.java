@@ -1,5 +1,6 @@
 package wildliferescue.model;
 
+import wildliferescue.enums.Action;
 import java.util.Set;
 
 /** Anything that interacts with the system (matches the actors of the use case diagram). */

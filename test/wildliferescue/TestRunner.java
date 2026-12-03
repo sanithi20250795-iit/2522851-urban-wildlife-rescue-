@@ -1,0 +1,423 @@
+package wildliferescue;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import wildliferescue.enums.*;
+import wildliferescue.exception.*;
+import wildliferescue.io.FileManager;
+import wildliferescue.io.LoadResult;
+import wildliferescue.model.*;
+import wildliferescue.service.*;
+import wildliferescue.validation.ReportRequest;
+
+/**
+ * Dependency-free unit/integration test runner (no JUnit needed).
+ * Run:  ./run-tests.sh      Exit code is non-zero if any test fails.
+ */
+public class TestRunner {
+    private interface Body { void run() throws Exception; }
+    private static int passed = 0;
+    private static final List<String> failures = new ArrayList<>();
+
+    public static void main(String[] args) {
+        // --- priority classification (feature 3)
+        test("Priority: injured + danger + many animals on highway is CRITICAL", () -> {
+            RescueIncident i = incident("T-1", new Mammal(5), Condition.INJURED, "Highway 5", true);
+            new PriorityCalculator().assess(i);
+            eq(Priority.CRITICAL, i.getPriority());
+            eq(30 + 35 + 10 + 15 + 6, i.getPriorityScore());
+        });
+        test("Priority: displaced single reptile in a garden is LOW", () -> {
+            RescueIncident i = incident("T-2", new Reptile(1), Condition.DISPLACED, "Garden Lane", false);
+            new PriorityCalculator().assess(i);
+            eq(Priority.LOW, i.getPriority());
+        });
+        test("Priority: category boundaries", () -> {
+            eq(Priority.CRITICAL, Priority.fromScore(70));
+            eq(Priority.HIGH, Priority.fromScore(69));
+            eq(Priority.HIGH, Priority.fromScore(50));
+            eq(Priority.MEDIUM, Priority.fromScore(30));
+            eq(Priority.LOW, Priority.fromScore(29));
+        });
+        test("Priority: critical incidents sort before lower ones (Comparable)", () -> {
+            RescueIncident low = incident("A", new Reptile(1), Condition.DISPLACED, "Garden", false);
+            RescueIncident crit = incident("B", new Bird(2), Condition.INJURED, "Rooftop", true);
+            PriorityCalculator pc = new PriorityCalculator();
+            pc.assess(low); pc.assess(crit);
+            List<RescueIncident> list = new ArrayList<>(Arrays.asList(low, crit));
+            java.util.Collections.sort(list);
+            eq("B", list.get(0).getIncidentId());
+        });
+
+        // --- exception handling (feature 6)
+        test("Exception: invalid animal type", () -> thrown(ValidationException.class, ErrorType.INVALID_ANIMAL_TYPE,
+                () -> new IncidentManager().reportIncident(req("dragon", "injured", "Road", "1", "no", "", "Sam", "0771234567"))));
+        test("Exception: missing location", () -> thrown(ValidationException.class, ErrorType.MISSING_LOCATION,
+                () -> new IncidentManager().reportIncident(req("bird", "injured", "  ", "1", "no", "", "Sam", "0771234567"))));
+        test("Exception: invalid count / danger / contact", () -> {
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> new IncidentManager().reportIncident(req("bird", "injured", "Road", "abc", "no", "", "Sam", "0771234567")));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> new IncidentManager().reportIncident(req("bird", "injured", "Road", "0", "no", "", "Sam", "0771234567")));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> new IncidentManager().reportIncident(req("bird", "injured", "Road", "1", "maybe", "", "Sam", "0771234567")));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> new IncidentManager().reportIncident(req("bird", "injured", "Road", "1", "no", "", "Sam", "not-a-contact")));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> new IncidentManager().reportIncident(req("bird", "broken", "Road", "1", "no", "", "Sam", "0771234567")));
+        });
+        test("Exception: invalid priority information", () -> {
+            thrown(ValidationException.class, ErrorType.INVALID_PRIORITY, () -> Priority.fromScore(-1));
+            thrown(ValidationException.class, ErrorType.INVALID_PRIORITY, () -> Priority.fromScore(Priority.MAX_SCORE + 1));
+            thrown(ValidationException.class, ErrorType.INVALID_PRIORITY, () -> Priority.fromString("urgent"));
+        });
+        test("Exception: invalid team information", () -> {
+            IncidentManager m = new IncidentManager();
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> m.registerTeam(team("bad id!", TeamStatus.AVAILABLE, 1, AnimalType.BIRD)));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> m.registerTeam(team("T9", TeamStatus.AVAILABLE, 0, AnimalType.BIRD)));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> m.registerTeam(new RescueTeam("T8", "No members", new ArrayList<String>(),
+                    set(AnimalType.BIRD), strings("bird-handling"), new java.util.TreeSet<Equipment>(), TeamStatus.AVAILABLE, 1)));
+            m.registerTeam(team("T1", TeamStatus.AVAILABLE, 1, AnimalType.BIRD));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> m.registerTeam(team("t1", TeamStatus.AVAILABLE, 1, AnimalType.BIRD)));
+        });
+        test("Exception: duplicate incident IDs", () -> {
+            IncidentManager m = new IncidentManager();
+            m.addIncident(incident("DUP-1", new Bird(1), Condition.INJURED, "Road", false));
+            thrown(AssignmentException.class, ErrorType.DUPLICATE_INCIDENT, () -> m.addIncident(incident("dup-1", new Bird(1), Condition.INJURED, "Road", false)));
+        });
+        test("Exception: unknown incident / team", () -> {
+            IncidentManager m = new IncidentManager();
+            thrown(NotFoundException.class, ErrorType.INCIDENT_NOT_FOUND, () -> m.getIncident("NOPE"));
+            thrown(NotFoundException.class, ErrorType.TEAM_NOT_FOUND, () -> m.getTeam("NOPE"));
+        });
+
+        // --- matching + assignment (feature 4)
+        test("Matching: only compatible, skilled, equipped, available teams are suggested", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("bird", "injured", "Rooftop", "1", "yes", "ladder", "Sam", "0771234567"));
+            List<TeamMatch> matches = m.findSuitableTeams(i);
+            eq(1, matches.size());
+            eq("T1", matches.get(0).getTeam().getId());
+        });
+        test("Matching: no suitable team -> Pending Assignment", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("mammal", "injured", "Park", "1", "no", "", "Sam", "0771234567"));
+            eq(IncidentStatus.PENDING_ASSIGNMENT, i.getStatus());
+            eq(1, m.getPendingIncidents().size());
+        });
+        test("Exception: assigning an unavailable team", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("bird", "displaced", "Park", "1", "no", "", "Sam", "0771234567"));
+            thrown(AssignmentException.class, ErrorType.TEAM_UNAVAILABLE, () -> m.assignTeam(i.getIncidentId(), "T2"));
+        });
+        test("Exception: assigning a team without the required equipment", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("bird", "displaced", "Park", "1", "no", "helicopter", "Sam", "0771234567"));
+            thrown(AssignmentException.class, ErrorType.MISSING_EQUIPMENT, () -> m.assignTeam(i.getIncidentId(), "T1"));
+        });
+        test("Exception: assigning an incompatible team", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("reptile", "displaced", "Park", "1", "no", "", "Sam", "0771234567"));
+            thrown(AssignmentException.class, ErrorType.TEAM_INCOMPATIBLE, () -> m.assignTeam(i.getIncidentId(), "T1"));
+        });
+        test("Workflow: assign -> in progress -> completed frees the team; illegal transitions rejected", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("bird", "displaced", "Park", "1", "no", "", "Sam", "0771234567"));
+            m.assignTeam(i.getIncidentId(), "T1");
+            eq(IncidentStatus.ASSIGNED, i.getStatus());
+            eq(TeamStatus.ASSIGNED, m.getTeam("T1").getStatus());           // max workload is 1
+            thrown(ValidationException.class, ErrorType.INVALID_STATUS, () -> m.assignTeam(i.getIncidentId(), "T1")); // already assigned
+            thrown(ValidationException.class, ErrorType.INVALID_STATUS, () -> m.updateStatus(i.getIncidentId(), IncidentStatus.REPORTED));
+            m.updateStatus(i.getIncidentId(), IncidentStatus.IN_PROGRESS);
+            m.updateStatus(i.getIncidentId(), IncidentStatus.COMPLETED);
+            eq(TeamStatus.AVAILABLE, m.getTeam("T1").getStatus());
+            eq(0, m.getTeam("T1").getCurrentLoad());
+        });
+        test("Workload: team at maximum workload cannot take another incident", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident a = m.reportIncident(req("bird", "displaced", "Park", "1", "no", "", "Sam", "0771234567"));
+            RescueIncident b = m.reportIncident(req("bird", "displaced", "Garden", "1", "no", "", "Sam", "0771234567"));
+            m.assignTeam(a.getIncidentId(), "T1");
+            thrown(AssignmentException.class, ErrorType.TEAM_UNAVAILABLE, () -> m.assignTeam(b.getIncidentId(), "T1"));
+        });
+
+        // --- file handling (feature 5 + exceptions f,g)
+        test("Files: save then load round-trip keeps incidents and teams", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("bird", "injured", "Rooftop, City \"Hall\"", "3", "yes", "ladder", "Sam", "0771234567"));
+            m.assignTeam(i.getIncidentId(), "T1");
+            FileManager fm = new FileManager();
+            m.saveData(fm, dir.resolve("teams.csv"), dir.resolve("incidents.csv"));
+
+            IncidentManager m2 = new IncidentManager();
+            List<String> notes = m2.loadData(fm, dir.resolve("teams.csv"), dir.resolve("incidents.csv"));
+            eq(0, notes.size());
+            RescueIncident back = m2.getIncident(i.getIncidentId());
+            eq("Rooftop, City \"Hall\"", back.getLocation());
+            eq(IncidentStatus.ASSIGNED, back.getStatus());
+            eq("T1", back.getAssignedTeamId());
+            eq(i.getPriorityScore(), back.getPriorityScore());
+            eq(3, back.getAnimal().getCount());
+            eq(1, m2.getTeam("T1").getCurrentLoad());                      // workload recomputed
+            eq(3, m2.getTeams().size());
+            // new reports continue after the highest loaded ID
+            RescueIncident next = m2.reportIncident(req("bird", "displaced", "Park", "1", "no", "", "Sam", "0771234567"));
+            check(!next.getIncidentId().equals(i.getIncidentId()), "new ID must differ");
+        });
+        test("Files: invalid CSV rows are skipped and reported", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            Path f = dir.resolve("incidents.csv");
+            Files.write(f, Arrays.asList(String.join(",", "incidentId", "animalType", "condition", "location", "animalCount",
+                            "immediateDanger", "specialRequirements", "reporterName", "reporterPhone", "reporterEmail", "reportedAt",
+                            "priorityScore", "priority", "status", "assignedTeamId"),
+                    "OK-1,BIRD,INJURED,Road,1,yes,,Sam,0771234567,sam@example.com,2026-11-28T09:15:00,,,REPORTED,",
+                    "BAD-1,DRAGON,INJURED,Road,1,yes,,Sam,0771234567,sam@example.com,2026-11-28T09:15:00,,,REPORTED,",
+                    "BAD-2,BIRD,INJURED,,1,yes,,Sam,0771234567,sam@example.com,2026-11-28T09:15:00,,,REPORTED,",
+                    "BAD-3,BIRD,INJURED,Road,1,yes,,Sam,0771234567,sam@example.com,2026-11-28T09:15:00,10,CRITICAL,REPORTED,",
+                    "BAD-4,BIRD,INJURED,Road,xx,yes,,Sam,0771234567,sam@example.com,2026-11-28T09:15:00,,,REPORTED,",
+                    "BAD-5,BIRD,INJURED,Road,1,yes,,Sam,0771234567,sam@example.com,yesterday,,,REPORTED,",
+                    "BAD-6,BIRD,INJURED,Road,1,yes,,Sam,0771234567,sam@example.com,2026-11-28T09:15:00,,,ASSIGNED,",
+                    "OK-1,BIRD,INJURED,Road,1,yes,,Sam,0771234567,sam@example.com,2026-11-28T09:15:00,,,REPORTED,",
+                    "BAD-7,BIRD,INJURED,\"Unclosed,1"));
+            LoadResult<RescueIncident> r = new FileManager().loadIncidents(f);
+            eq(1, r.getItems().size());
+            eq(8, r.getErrors().size());
+        });
+        test("Files: bad header, empty file and missing file", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            Files.write(dir.resolve("bad.csv"), Arrays.asList("a,b,c", "1,2,3"));
+            Files.write(dir.resolve("empty.csv"), new ArrayList<String>());
+            thrown(DataFileException.class, ErrorType.INVALID_CSV, () -> new FileManager().loadTeams(dir.resolve("bad.csv")));
+            thrown(DataFileException.class, ErrorType.INVALID_CSV, () -> new FileManager().loadIncidents(dir.resolve("empty.csv")));
+            thrown(DataFileException.class, ErrorType.FILE_ERROR, () -> new FileManager().loadTeams(dir.resolve("missing.csv")));
+        });
+        test("Files: write failure is reported as DataFileException", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            Path blocker = dir.resolve("blocker");
+            Files.write(blocker, Arrays.asList("i am a file, not a folder"));
+            thrown(DataFileException.class, ErrorType.FILE_ERROR, () -> new FileManager().saveIncidents(new ArrayList<RescueIncident>(), blocker.resolve("x.csv")));
+        });
+        test("Report: lists completed and pending incidents", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident a = m.reportIncident(req("bird", "displaced", "Park", "1", "no", "", "Sam", "0771234567"));
+            m.reportIncident(req("mammal", "injured", "Park", "1", "no", "", "Sam", "0771234567"));
+            m.assignTeam(a.getIncidentId(), "T1");
+            m.updateStatus(a.getIncidentId(), IncidentStatus.COMPLETED);
+            String text = new ReportGenerator().generate(m.getAllIncidents());
+            check(text.contains("COMPLETED INCIDENTS") && text.contains("PENDING INCIDENTS"), "sections");
+            check(text.contains("Completed       : 1") && text.contains("Pending         : 1"), "summary counts");
+        });
+
+        // --- concurrency (feature 7)
+        test("Concurrency: 200 reports on 8 threads get 200 unique IDs", () -> {
+            IncidentManager m = managerWithTeams();
+            List<ReportRequest> reqs = new ArrayList<>();
+            for (int n = 0; n < 200; n++) reqs.add(req(n % 2 == 0 ? "bird" : "mammal", "injured", "Road " + n, "2", "yes", "", "Sam", "0771234567"));
+            BatchResult r = m.processReportsConcurrently(reqs, 8);
+            eq(200, r.getCreated().size());
+            eq(0, r.getErrors().size());
+            Set<String> ids = new HashSet<>();
+            for (RescueIncident i : r.getCreated()) ids.add(i.getIncidentId());
+            eq(200, ids.size());
+            eq(200, m.getAllIncidents().size());
+        });
+        test("Concurrency: invalid reports are rejected individually, valid ones still processed", () -> {
+            IncidentManager m = managerWithTeams();
+            List<ReportRequest> reqs = Arrays.asList(
+                    req("bird", "injured", "Road", "1", "no", "", "Sam", "0771234567"),
+                    req("dragon", "injured", "Road", "1", "no", "", "Sam", "0771234567"),
+                    req("bird", "injured", "", "1", "no", "", "Sam", "0771234567"));
+            BatchResult r = m.processReportsConcurrently(reqs, 3);
+            eq(1, r.getCreated().size());
+            eq(2, r.getErrors().size());
+        });
+        test("Concurrency: parallel priority recalculation and team search", () -> {
+            IncidentManager m = managerWithTeams();
+            for (int n = 0; n < 30; n++) m.reportIncident(req("mammal", "injured", "Park " + n, "1", "no", "", "Sam", "0771234567"));
+            eq(30, m.recalculatePrioritiesConcurrently(4));
+            Map<String, List<TeamMatch>> res = m.searchTeamsForPendingConcurrently(4);
+            eq(30, res.size());
+        });
+        test("Concurrency: 20 threads race to assign 20 incidents to a team with capacity 1 -> exactly one wins", () -> {
+            IncidentManager m = managerWithTeams();
+            List<String> ids = new ArrayList<>();
+            for (int n = 0; n < 20; n++) ids.add(m.reportIncident(req("bird", "displaced", "Park " + n, "1", "no", "", "Sam", "0771234567")).getIncidentId());
+            ExecutorService pool = Executors.newFixedThreadPool(20);
+            CountDownLatch start = new CountDownLatch(1);
+            AtomicInteger ok = new AtomicInteger();
+            for (String id : ids) {
+                pool.submit(() -> {
+                    try { start.await(); m.assignTeam(id, "T1"); ok.incrementAndGet(); }
+                    catch (WildlifeRescueException | InterruptedException ignored) { /* expected for the losers */ }
+                });
+            }
+            start.countDown();
+            pool.shutdown();
+            check(pool.awaitTermination(10, TimeUnit.SECONDS), "pool finished");
+            eq(1, ok.get());
+            eq(1, m.getTeam("T1").getCurrentLoad());
+        });
+
+
+        // --- new validation rules
+        test("Validation: names are letters and spaces only", () -> {
+            eq("Anna Silva", wildliferescue.validation.IncidentValidator.validateName("  Anna   Silva "));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validateName("Anna5"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validateName("A. Silva"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validateName(" "));
+        });
+        test("Validation: phone is exactly 10 digits, email must contain @", () -> {
+            eq("0771234567", wildliferescue.validation.IncidentValidator.validatePhone("0771234567"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validatePhone("077123456"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validatePhone("07712345678"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validatePhone("077-123-4567"));
+            eq("a@b.com", wildliferescue.validation.IncidentValidator.validateEmail("a@b.com"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validateEmail("ab.com"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> wildliferescue.validation.IncidentValidator.validateEmail("@b.com"));
+        });
+        test("Validation: team ID, name, member and skill rules", () -> {
+            eq("T001", wildliferescue.validation.TeamValidator.validateId("T001"));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> wildliferescue.validation.TeamValidator.validateId("T 1!"));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> wildliferescue.validation.TeamValidator.validateName("Team 7"));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> wildliferescue.validation.TeamValidator.validateMember("John2"));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> wildliferescue.validation.TeamValidator.validateSkill("first-aid2"));
+            eq("bird-handling", wildliferescue.validation.TeamValidator.validateSkill("Bird Handling"));
+        });
+        test("Access: rescue team cannot assign; coordinator can; reporter can report and view", () -> {
+            check(!new RescueTeam("T1", "X", Arrays.asList("A"), set(AnimalType.BIRD), strings("s"), equip(), TeamStatus.AVAILABLE, 1)
+                    .canPerform(Action.ASSIGN_TEAM), "team must not assign");
+            check(new RescueCoordinator("RC001", "Sam Lee", "sam@example.com", "0771234567").canPerform(Action.ASSIGN_TEAM), "coordinator assigns");
+            check(new Reporter().canPerform(Action.VIEW_INCIDENT) && new Reporter().canPerform(Action.REPORT_INCIDENT), "reporter");
+            check(!new Reporter().canPerform(Action.ASSIGN_TEAM), "reporter must not assign");
+        });
+        test("Reporter sees only incidents they reported", () -> {
+            IncidentManager m = managerWithTeams();
+            m.reportIncident(new ReportRequest("bird", "injured", "Park", "1", "no", "", "Anna Silva", "0771111111", "anna@example.com"));
+            m.reportIncident(new ReportRequest("bird", "injured", "Road", "1", "no", "", "Ben Fernando", "0772222222", "ben@example.com"));
+            eq(1, m.getIncidentsByReporter("anna silva", "0771111111", "ANNA@example.com").size());
+            eq(0, m.getIncidentsByReporter("Anna Silva", "0772222222", "anna@example.com").size());
+            eq(2, m.getAllIncidents().size());
+        });
+        test("Scores: summary hides the score unless requested; team match text has no score", () -> {
+            RescueIncident i = incident("S-1", new Bird(1), Condition.INJURED, "Road", true);
+            new PriorityCalculator().assess(i);
+            check(!i.toSummary(false).contains(String.valueOf(i.getPriorityScore()) + " "), "score hidden");
+            check(i.toSummary(true).contains(String.valueOf(i.getPriorityScore())), "score shown");
+            check(!new TeamMatch(managerWithTeams().getTeam("T1"), 90).toString().contains("match score"), "no match score");
+        });
+
+        // --- coordinators
+        test("Coordinator: ID must be RC followed by 3 digits (normalised to upper case)", () -> {
+            eq("RC001", wildliferescue.validation.CoordinatorValidator.validateId(" rc001 "));
+            for (String bad : new String[]{"RC01", "RC0001", "R001", "RCABC", "", "XC001"}) {
+                thrown(ValidationException.class, ErrorType.INVALID_COORDINATOR, () -> wildliferescue.validation.CoordinatorValidator.validateId(bad));
+            }
+        });
+        test("Coordinator: register, duplicate rejected, invalid profile rejected, CSV round-trip", () -> {
+            CoordinatorRegistry reg = new CoordinatorRegistry();
+            reg.register(new RescueCoordinator("RC001", "Kamal Perera", "k@example.com", "0771234567"));
+            thrown(ValidationException.class, ErrorType.INVALID_COORDINATOR, () -> reg.register(new RescueCoordinator("rc001", "Other Person", "o@example.com", "0771234567")));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> reg.register(new RescueCoordinator("RC002", "Bad Phone", "b@example.com", "123")));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> reg.register(new RescueCoordinator("RC003", "Bad3 Name", "b@example.com", "0771234567")));
+            check(reg.find("RC001") != null && reg.find("RC999") == null, "find");
+            Path dir = Files.createTempDirectory("wildlife-test");
+            FileManager fm = new FileManager();
+            reg.save(fm, dir.resolve("coordinators.csv"));
+            CoordinatorRegistry back = new CoordinatorRegistry();
+            eq(0, back.load(fm, dir.resolve("coordinators.csv")).size());
+            eq("Kamal Perera", back.find("RC001").getName());
+            eq(0, new CoordinatorRegistry().load(fm, dir.resolve("none.csv")).size()); // missing file = nobody registered
+        });
+        test("Coordinator: bad CSV rows are skipped and reported", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            Files.write(dir.resolve("c.csv"), Arrays.asList("coordinatorId,name,email,phone",
+                    "RC001,Good Name,g@example.com,0771234567", "BAD1,Good Name,g@example.com,0771234567",
+                    "RC002,Good Name,no-at-sign,0771234567", "RC001,Dup Name,d@example.com,0771234567"));
+            CoordinatorRegistry reg = new CoordinatorRegistry();
+            eq(3, reg.load(new FileManager(), dir.resolve("c.csv")).size());
+            eq(1, reg.getAll().size());
+        });
+
+        // --- result
+        System.out.println();
+        System.out.println("Passed: " + passed + "   Failed: " + failures.size());
+        for (String f : failures) System.out.println("  FAILED: " + f);
+        System.exit(failures.isEmpty() ? 0 : 1);
+    }
+
+    // ------------------------------------------------------------------ fixtures
+    private static IncidentManager managerWithTeams() throws Exception {
+        IncidentManager m = new IncidentManager();
+        m.registerTeam(new RescueTeam("T1", "Bird Unit", Arrays.asList("A", "B"), set(AnimalType.BIRD),
+                strings("bird-handling", "first-aid"), equip("ladder", "animal carrier"), TeamStatus.AVAILABLE, 1));
+        m.registerTeam(new RescueTeam("T2", "Offline Unit", Arrays.asList("C"), set(AnimalType.BIRD, AnimalType.MAMMAL),
+                strings("bird-handling", "mammal-handling", "first-aid"), equip("ladder"), TeamStatus.UNAVAILABLE, 2));
+        m.registerTeam(new RescueTeam("T3", "Reptile Unit", Arrays.asList("D"), set(AnimalType.REPTILE),
+                strings("reptile-handling"), equip("snake tongs"), TeamStatus.AVAILABLE, 2));
+        return m;
+    }
+
+    private static RescueTeam team(String id, TeamStatus status, int max, AnimalType type) {
+        return new RescueTeam(id, "Test Team", Arrays.asList("Member"), set(type),
+                strings(type.name().toLowerCase() + "-handling"), equip("animal carrier"), status, max);
+    }
+
+    private static RescueIncident incident(String id, Animal a, Condition c, String loc, boolean danger) {
+        return new RescueIncident(id, a, c, loc, danger, new java.util.TreeSet<Equipment>(), new Reporter("Sam", "0771234567", "sam@example.com"), LocalDateTime.now());
+    }
+
+    private static ReportRequest req(String type, String cond, String loc, String count, String danger, String special, String name, String contact) {
+        return new ReportRequest(type, cond, loc, count, danger, special, name, contact, "sam@example.com");
+    }
+
+    private static Set<AnimalType> set(AnimalType... t) { return new HashSet<>(Arrays.asList(t)); }
+    private static Set<String> strings(String... s) { return new HashSet<>(Arrays.asList(s)); }
+    private static Set<Equipment> equip(String... s) {
+        Set<Equipment> out = new java.util.TreeSet<>();
+        for (String e : s) out.add(new Equipment(e));
+        return out;
+    }
+
+    // ------------------------------------------------------------------ tiny assertion helpers
+    private static void test(String name, Body body) {
+        try {
+            body.run();
+            passed++;
+            System.out.println("PASS  " + name);
+        } catch (Throwable t) {
+            failures.add(name + " -> " + t);
+            System.out.println("FAIL  " + name + "\n      " + t);
+        }
+    }
+    private static void check(boolean condition, String message) { if (!condition) throw new AssertionError(message); }
+    private static void eq(Object expected, Object actual) {
+        if (!expected.equals(actual)) throw new AssertionError("expected <" + expected + "> but was <" + actual + ">");
+    }
+    /** Expects a WildlifeRescueException of the given class AND the given ErrorType. */
+    private static <T extends WildlifeRescueException> void thrown(Class<T> type, ErrorType errorType, Body body) {
+        try {
+            body.run();
+        } catch (Throwable t) {
+            if (type.isInstance(t) && ((WildlifeRescueException) t).getType() == errorType) return;
+            throw new AssertionError("expected " + type.getSimpleName() + "/" + errorType + " but got " + t);
+        }
+        throw new AssertionError("expected " + type.getSimpleName() + "/" + errorType + " but nothing was thrown");
+    }
+    private static <T extends Throwable> void thrown(Class<T> type, Body body) {
+        try {
+            body.run();
+        } catch (Throwable t) {
+            if (type.isInstance(t)) return;
+            throw new AssertionError("expected " + type.getSimpleName() + " but got " + t);
+        }
+        throw new AssertionError("expected " + type.getSimpleName() + " but nothing was thrown");
+    }
+}

@@ -1,0 +1,12 @@
+Dec 02, 2026 11:05:45 PM wildliferescue.Main main
+INFO: Application started, data folder: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 02, 2026 11:05:45 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 02, 2026 11:05:45 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 02, 2026 11:05:45 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 02, 2026 11:05:45 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 02, 2026 11:05:45 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005

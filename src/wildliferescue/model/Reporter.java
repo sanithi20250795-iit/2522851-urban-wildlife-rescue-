@@ -1,5 +1,6 @@
 package wildliferescue.model;
 
+import wildliferescue.enums.Action;
 import java.util.EnumSet;
 import java.util.Set;
 

@@ -1,5 +1,8 @@
 package wildliferescue.model;
 
+import wildliferescue.enums.Condition;
+import wildliferescue.enums.IncidentStatus;
+import wildliferescue.enums.Priority;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -15,8 +18,8 @@ public class RescueIncident implements Comparable<RescueIncident> {
     private final Condition condition;
     private final String location;
     private final boolean immediateDanger;
-    private final Set<wildlife.model.Equipment> requiredEquipment;
-    private final wildlife.model.Reporter reporter;
+    private final Set<Equipment> requiredEquipment;
+    private final Reporter reporter;
     private final LocalDateTime reportedAt;
 
     private int priorityScore = -1;
@@ -25,8 +28,8 @@ public class RescueIncident implements Comparable<RescueIncident> {
     private String assignedTeamId;
 
     public RescueIncident(String incidentId, Animal animal, Condition condition, String location,
-                          boolean immediateDanger, Set<wildlife.model.Equipment> requiredEquipment,
-                          wildlife.model.Reporter reporter, LocalDateTime reportedAt) {
+                          boolean immediateDanger, Set<Equipment> requiredEquipment,
+                          Reporter reporter, LocalDateTime reportedAt) {
         this.incidentId = incidentId;
         this.animal = animal;
         this.condition = condition;
@@ -42,8 +45,8 @@ public class RescueIncident implements Comparable<RescueIncident> {
     public Condition getCondition() { return condition; }
     public String getLocation() { return location; }
     public boolean isImmediateDanger() { return immediateDanger; }
-    public Set<wildlife.model.Equipment> getRequiredEquipment() { return requiredEquipment; }
-    public wildlife.model.Reporter getReporter() { return reporter; }
+    public Set<Equipment> getRequiredEquipment() { return requiredEquipment; }
+    public Reporter getReporter() { return reporter; }
     public LocalDateTime getReportedAt() { return reportedAt; }
 
     public synchronized int getPriorityScore() { return priorityScore; }

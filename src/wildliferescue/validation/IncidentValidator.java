@@ -5,8 +5,8 @@ import java.util.regex.Pattern;
 import wildliferescue.exception.ErrorType;
 import wildliferescue.exception.ValidationException;
 import wildliferescue.exception.WildlifeRescueException;
-import wildliferescue.model.AnimalType;
-import wildliferescue.model.Condition;
+import wildliferescue.enums.AnimalType;
+import wildliferescue.enums.Condition;
 
 /** "Validate report details" use case: checks every field of an incident report. */
 public final class IncidentValidator {

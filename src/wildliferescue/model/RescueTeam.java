@@ -1,5 +1,8 @@
 package wildliferescue.model;
 
+import wildliferescue.enums.Action;
+import wildliferescue.enums.AnimalType;
+import wildliferescue.enums.TeamStatus;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;

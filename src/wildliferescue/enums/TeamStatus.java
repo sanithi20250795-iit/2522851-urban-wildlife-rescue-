@@ -1,39 +1,19 @@
 package wildliferescue.enums;
 
-import wildliferescue.exception.InvalidDataException;
+import java.util.Locale;
+import wildliferescue.exception.ErrorType;
+import wildliferescue.exception.ValidationException;
 
+/** Current status of a rescue team. */
 public enum TeamStatus {
-    AVAILABLE("Available"),
-    ASSIGNED("Assigned"),
-    UNAVAILABLE("Unavailable");
+    AVAILABLE, ASSIGNED, UNAVAILABLE;
 
-    private final String displayName;
-
-    private TeamStatus(String displayName) {
-        this.displayName = displayName;
-    }
-
-    public String getDisplayName() {
-        return this.displayName;
-    }
-
-    public static TeamStatus fromString(String text) throws InvalidDataException {
-        if (text != null && !text.trim().isEmpty()) {
-            String value = text.trim();
-
-            for(TeamStatus status : values()) {
-                if (status.name().equalsIgnoreCase(value) || status.displayName.equalsIgnoreCase(value)) {
-                    return status;
-                }
-            }
-
-            throw new InvalidDataException("Invalid team information: status '" + value + "' is not valid. Accepted: Available, Assigned, Unavailable.");
-        } else {
-            throw new InvalidDataException("Invalid team information: team status is missing.");
+    public static TeamStatus fromString(String text) throws ValidationException {
+        if (text == null || text.trim().isEmpty()) throw new ValidationException(ErrorType.INVALID_TEAM, "Team status is required.");
+        try {
+            return valueOf(text.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new ValidationException(ErrorType.INVALID_TEAM, "Invalid team status '" + text.trim() + "'. Valid: available, assigned, unavailable.");
         }
-    }
-
-    public String toString() {
-        return this.displayName;
     }
 }

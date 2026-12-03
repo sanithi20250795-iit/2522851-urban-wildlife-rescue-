@@ -1,0 +1,4 @@
+incidentId,animalType,condition,location,animalCount,immediateDanger,specialRequirements,reporterName,reporterPhone,reporterEmail,reportedAt,priorityScore,priority,status,assignedTeamId
+INC-0001,BIRD,INJURED,"Rooftop of Central Library, Main Street",2,yes,ladder,Anna Silva,0771234567,anna@example.com,2026-11-28T09:15:00,92,CRITICAL,REPORTED,
+INC-0002,MAMMAL,TRAPPED,Storm drain on Oak Street,1,no,animal carrier,Ben Fernando,0712223333,ben@example.com,2026-11-28T10:40:00,41,MEDIUM,REPORTED,
+INC-0003,REPTILE,DISPLACED,Garden Lane,1,no,,Chathu Perera,0712345678,chathu@example.com,2026-11-29T14:05:00,16,LOW,COMPLETED,T002

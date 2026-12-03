@@ -1,8 +1,8 @@
 package wildliferescue.service;
 
 import wildliferescue.exception.ValidationException;
-import wildliferescue.model.EnvironmentRisk;
-import wildliferescue.model.Priority;
+import wildliferescue.enums.EnvironmentRisk;
+import wildliferescue.enums.Priority;
 import wildliferescue.model.RescueIncident;
 
 /**

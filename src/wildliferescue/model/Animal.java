@@ -1,5 +1,7 @@
 package wildliferescue.model;
 
+import wildliferescue.enums.AnimalType;
+
 /** Abstract animal involved in an incident. Subclasses define urgency and the skill needed to rescue them. */
 public abstract class Animal {
     private final AnimalType type;
