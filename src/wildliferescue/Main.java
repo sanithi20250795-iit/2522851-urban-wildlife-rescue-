@@ -10,6 +10,7 @@ import wildliferescue.service.IncidentManager;
 import wildliferescue.service.CoordinatorRegistry;
 import wildliferescue.ui.ConsoleUI;
 import wildliferescue.util.AppLogger;
+import wildliferescue.service.StaffRegistry;
 
 /** Entry point. Usage: java -cp out wildliferescue.Main [dataFolder]   (default folder: data) */
 public class Main {
@@ -40,7 +41,13 @@ public class Main {
         } catch (WildlifeRescueException e) {
             System.out.println("Could not load coordinators: " + e.getMessage());
         }
-        new ConsoleUI(new Scanner(System.in), System.out, manager, coordinators, files,
+        StaffRegistry staff = new StaffRegistry(dataDir.resolve("staff.csv"));
+        try {
+            for (String note : staff.load()) System.out.println("  - " + note);
+        } catch (WildlifeRescueException e) {
+            System.out.println("Could not load staff: " + e.getMessage());
+        }
+        new ConsoleUI(new Scanner(System.in), System.out, manager, coordinators, staff, files,
                 teamsFile, incidentsFile, coordinatorsFile, reportFile).run();
     }
 }

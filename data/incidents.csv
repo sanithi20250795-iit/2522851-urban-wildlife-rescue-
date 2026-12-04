@@ -1,4 +1,24 @@
 incidentId,animalType,condition,location,animalCount,immediateDanger,specialRequirements,reporterName,reporterPhone,reporterEmail,reportedAt,priorityScore,priority,status,assignedTeamId
-INC-0001,BIRD,INJURED,"Rooftop of Central Library, Main Street",2,yes,ladder,Anna Silva,0771234567,anna@example.com,2026-11-28T09:15:00,92,CRITICAL,REPORTED,
-INC-0002,MAMMAL,TRAPPED,Storm drain on Oak Street,1,no,animal carrier,Ben Fernando,0712223333,ben@example.com,2026-11-28T10:40:00,41,MEDIUM,REPORTED,
-INC-0003,REPTILE,DISPLACED,Garden Lane,1,no,,Chathu Perera,0712345678,chathu@example.com,2026-11-29T14:05:00,16,LOW,COMPLETED,T002
+INC-0001,BIRD,INJURED,"Rooftop of Central Library, Main Street",2,yes,ladder,Anna Silva,0771234567,anna@example.com,2026-11-28T09:15,92,CRITICAL,REPORTED,
+INC-0002,MAMMAL,TRAPPED,Storm drain on Oak Street,1,no,animal carrier,Ben Fernando,0712223333,ben@example.com,2026-11-28T10:40,41,MEDIUM,REPORTED,
+INC-0003,REPTILE,DISPLACED,Garden Lane,1,no,,Chathu Perera,0712345678,chathu@example.com,2026-11-29T14:05,16,LOW,COMPLETED,T002
+INC-0004,BIRD,DISPLACED,kelaniya,400,no,,sanithi,0719412579,sanithi@gmail.com,2026-12-03T11:59:21,38,MEDIUM,REPORTED,
+INC-0005,BIRD,INJURED,"Near Kelaniya Temple, Kelaniya",3,yes,first aid kit,Nimal Perera,0714567890,nimal@example.com,2026-12-03T12:15,88,CRITICAL,REPORTED,
+INC-0006,MAMMAL,TRAPPED,"Inside a drainage pipe, Colombo",2,yes,rescue equipment,Kasun Silva,0773456789,kasun@example.com,2026-12-03T12:30,85,CRITICAL,ASSIGNED,T001
+INC-0007,REPTILE,DISPLACED,"Residential garden, Gampaha",1,no,snake handling equipment,Tharushi Fernando,0762345678,tharushi@example.com,2026-12-03T13:10,25,LOW,REPORTED,
+INC-0008,BIRD,TRAPPED,"Electricity pole near school, Wattala",5,yes,ladder and safety gloves,Amal Jayawardena,0715678901,amal@example.com,2026-12-03T13:45,91,CRITICAL,ASSIGNED,T003
+INC-0010,BIRD,DISPLACED,"Public park, Colombo 07",12,no,bird cages,Hashini Silva,0756789012,hashini@example.com,2026-12-03T15:05,42,MEDIUM,REPORTED,
+INC-0011,MAMMAL,ABANDONED,"Near bus station, Kadawatha",2,no,animal carrier,Shehan Fernando,0716789012,shehan@example.com,2026-12-03T15:40,35,MEDIUM,ASSIGNED,T002
+INC-0012,REPTILE,INJURED,Main road near Ja-Ela,1,yes,specialized rescue equipment,Imesha Perera,0775678902,imesha@example.com,2026-12-03T16:15,82,CRITICAL,REPORTED,
+INC-0013,BIRD,INJURED,"Near university building, Kelaniya",4,no,medical supplies,Dilshan Silva,0767890123,dilshan@example.com,2026-12-03T16:50,65,HIGH,ASSIGNED,T001
+INC-0014,MAMMAL,TRAPPED,"Abandoned building, Colombo",1,yes,heavy rescue equipment,Thilini Jayawardena,0717890123,thilini@example.com,2026-12-03T17:25,89,CRITICAL,REPORTED,
+INC-0016,REPTILE,TRAPPED,"Inside house kitchen, Kiribathgoda",1,yes,snake catching equipment,Chamara Perera,0757890124,chamara@example.com,2026-12-03T18:35,95,CRITICAL,REPORTED,
+INC-0019,MAMMAL,DISPLACED,"Flooded area, Peliyagoda",8,yes,animal carriers and rescue boat,Navodi Perera,0768901235,navodi@example.com,2026-12-03T20:20,93,CRITICAL,ASSIGNED,T001
+INC-0020,REPTILE,DISPLACED,"Near paddy field, Biyagama",3,no,safe transport container,Tharindu Silva,0719012345,tharindu@example.com,2026-12-03T20:55,28,LOW,REPORTED,
+INC-0022,MAMMAL,ABANDONED,"Residential area, Nugegoda",1,no,animal carrier,Pasindu Fernando,0759012346,pasindu@example.com,2026-12-03T22:05,32,MEDIUM,COMPLETED,T002
+INC-0023,REPTILE,TRAPPED,"Inside a warehouse, Orugodawatta",2,yes,professional reptile rescue kit,Shalini Perera,0710123456,shalini@example.com,2026-12-04T07:15,87,CRITICAL,REPORTED,
+INC-0024,BIRD,DISPLACED,"Near residential buildings, Dehiwala",15,no,temporary shelter and bird cages,Hasitha Silva,0779012346,hasitha@example.com,2026-12-04T08:00,45,MEDIUM,ASSIGNED,T001
+INC-0025,AMPHIBIAN,ABANDONED,near the bolgoda lake,6,no,,Disura Dissanayake,0719412345,disura@gmail.com,2026-12-04T09:36:34,32,MEDIUM,REPORTED,
+INC-0026,REPTILE,DISPLACED,one lake road,5,no,,Dinith Nimantha,0710987654,dinith@gmail.com,2026-12-04T10:06:26,39,MEDIUM,REPORTED,
+INC-0027,MAMMAL,INJURED,Colombo,45,yes,,ansali,0718888888,ansali@gmail.com,2026-12-04T11:38:51,91,CRITICAL,REPORTED,
+INC-0028,REPTILE,DISPLACED,pilapitiya,8,yes,,Emma Senior,0987654321,emma@gmail.com,2026-12-04T11:45:08,65,HIGH,ASSIGNED,T002

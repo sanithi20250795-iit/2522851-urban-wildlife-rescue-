@@ -24,6 +24,7 @@ import wildliferescue.enums.Condition;
 import wildliferescue.model.Equipment;
 import wildliferescue.enums.IncidentStatus;
 import wildliferescue.model.Reporter;
+import wildliferescue.model.StaffMember;
 import wildliferescue.model.RescueCoordinator;
 import wildliferescue.model.RescueIncident;
 import wildliferescue.model.RescueTeam;
@@ -31,6 +32,7 @@ import wildliferescue.model.Staff;
 import wildliferescue.enums.TeamStatus;
 import wildliferescue.service.IncidentManager;
 import wildliferescue.service.CoordinatorRegistry;
+import wildliferescue.service.StaffRegistry;
 import wildliferescue.service.ReportGenerator;
 import wildliferescue.service.TeamMatch;
 import wildliferescue.util.AppLogger;
@@ -54,6 +56,7 @@ public class ConsoleUI {
     private final PrintStream out;
     private final IncidentManager manager;
     private final CoordinatorRegistry coordinators;
+    private final StaffRegistry staff;
     private final FileManager files;
     private final Path teamsFile;
     private final Path incidentsFile;
@@ -62,12 +65,13 @@ public class ConsoleUI {
     private final ReportGenerator reportGenerator = new ReportGenerator();
     private Actor actor;
 
-    public ConsoleUI(Scanner in, PrintStream out, IncidentManager manager, CoordinatorRegistry coordinators,
+    public ConsoleUI(Scanner in, PrintStream out, IncidentManager manager, CoordinatorRegistry coordinators, StaffRegistry staff,
                      FileManager files, Path teamsFile, Path incidentsFile, Path coordinatorsFile, Path reportFile) {
         this.in = in;
         this.out = out;
         this.manager = manager;
         this.coordinators = coordinators;
+        this.staff = staff;
         this.files = files;
         this.teamsFile = teamsFile;
         this.incidentsFile = incidentsFile;
@@ -96,8 +100,8 @@ public class ConsoleUI {
     // ------------------------------------------------------------------ login & menu
     private Actor chooseActor() {
         while (true) {
-            out.println("\nContinue as:\n  1. Reporter (member of the public)\n  2. Rescue Coordinator\n  3. Rescue Team\n  0. Exit");
-            int choice = askInt("Choice: ", 0, 3);
+            out.println("\nContinue as:\n  1. Reporter (member of the public)\n  2. Rescue Coordinator\n  3. Rescue Team\n  4. Staff Member\n  0. Exit");
+            int choice = askInt("Choice: ", 0, 4);
             switch (choice) {
                 case 0:
                     return null;
@@ -106,6 +110,11 @@ public class ConsoleUI {
                 case 2: {
                     RescueCoordinator c = coordinatorLogin();
                     if (c != null) return c;
+                    break;
+                }
+                case 4: {
+                    StaffMember s = staffLogin();
+                    if (s != null) return s;
                     break;
                 }
                 default: {
@@ -147,6 +156,41 @@ public class ConsoleUI {
         out.println("    If you are not registered yet, choose 'no' at the registration question to register.");
         LOG.warning("Failed coordinator login for ID " + id);
         return null;
+    }
+
+    /** Staff login: registered staff enter only their staff ID (STxxx); new staff are registered first. */
+    private StaffMember staffLogin() {
+        if (askYesNo("Are you already registered as a staff member? (yes/no): ")) {
+            String id = askValid("Staff ID (format STXXX, e.g. ST001): ", StaffRegistry::validateId);
+            StaffMember found = staff.find(id);
+            if (found == null) {
+                out.println("  ! Staff ID " + id + " is not registered. Choose 'no' at the registration question to register.");
+                LOG.warning("Failed staff login for ID " + id);
+                return null;
+            }
+            out.println("  Welcome back, " + found.getName() + ".");
+            return found;
+        }
+        out.println("\n--- New staff registration ---");
+        String name = askValid("Your name (letters and spaces): ", IncidentValidator::validateName);
+        String email = askValid("Email address (must contain @): ", IncidentValidator::validateEmail);
+        String phone = askValid("Contact number (10 digits): ", IncidentValidator::validatePhone);
+        StaffMember created;
+        try {
+            created = staff.registerNew(name, email, phone);
+            staff.save();
+        } catch (WildlifeRescueException e) {
+            out.println("  ! " + e.getMessage());
+            return null;
+        }
+        LOG.info("Registered new staff member " + created.getId());
+        out.println("\n  Registration successful!");
+        out.println("    Staff ID : " + created.getId());
+        out.println("    Name     : " + created.getName());
+        out.println("    Email    : " + created.getEmail());
+        out.println("    Phone    : " + created.getPhone());
+        out.println("  Please remember your Staff ID; you will need it to log in next time.");
+        return created;
     }
 
     private RescueCoordinator registerNewCoordinator() {
