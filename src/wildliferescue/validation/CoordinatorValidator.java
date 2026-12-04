@@ -23,6 +23,21 @@ public final class CoordinatorValidator {
         return t;
     }
 
+    /** Password rules: 6-64 characters, no spaces, at least one letter and one digit. */
+    public static String validatePassword(String password) throws ValidationException {
+        if (password == null || password.isEmpty()) throw new ValidationException(ErrorType.INVALID_COORDINATOR, "Password is required.");
+        if (password.length() < 6 || password.length() > 64) {
+            throw new ValidationException(ErrorType.INVALID_COORDINATOR, "Password must be 6 to 64 characters long.");
+        }
+        if (password.chars().anyMatch(Character::isWhitespace)) {
+            throw new ValidationException(ErrorType.INVALID_COORDINATOR, "Password must not contain spaces.");
+        }
+        if (password.chars().noneMatch(Character::isLetter) || password.chars().noneMatch(Character::isDigit)) {
+            throw new ValidationException(ErrorType.INVALID_COORDINATOR, "Password must contain at least one letter and one digit.");
+        }
+        return password;
+    }
+
     public static void validate(RescueCoordinator c) throws WildlifeRescueException {
         validateId(c.getId());
         IncidentValidator.validateName(c.getName());

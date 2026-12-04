@@ -63,7 +63,7 @@ public final class ConcurrencyDemo {
         list.add(rep("reptile", "displaced", "Garden Lane", "1", "no", "", "Demo Charlie"));
         list.add(rep("bird", "abandoned", "Primary school playground", "4", "no", "animal carrier", "Demo Delta"));
         list.add(rep("mammal", "injured", "Highway 5 near the bridge", "3", "yes", "net", "Demo Echo"));
-        list.add(rep("amphibian", "displaced", "Pond behind the market", "12", "no", "", "Demo Foxtrot"));
+        list.add(rep("other", "displaced", "Pond behind the market", "12", "no", "", "Demo Foxtrot"));
         list.add(rep("reptile", "trapped", "Warehouse Nine, Industrial Estate", "1", "yes", "snake tongs", "Demo Golf"));
         list.add(rep("mammal", "displaced", "Riverside Park", "2", "no", "", "Demo Hotel"));
         list.add(rep("bird", "injured", "", "1", "no", "", "Demo India"));       // invalid: no location

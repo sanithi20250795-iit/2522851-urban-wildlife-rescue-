@@ -1,6 +1,7 @@
 package wildliferescue.model;
 
 import wildliferescue.enums.Action;
+
 import java.util.EnumSet;
 import java.util.Set;
 
@@ -14,10 +15,12 @@ public class StaffMember extends Staff {
         this.email = email;
         this.phone = phone;
     }
+
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
 
     @Override public String getRole() { return "Staff Member"; }
+
     @Override public Set<Action> allowedActions() {
         return EnumSet.of(Action.REPORT_INCIDENT, Action.VIEW_INCIDENT);
     }

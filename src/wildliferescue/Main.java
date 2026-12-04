@@ -8,9 +8,9 @@ import wildliferescue.exception.WildlifeRescueException;
 import wildliferescue.io.FileManager;
 import wildliferescue.service.IncidentManager;
 import wildliferescue.service.CoordinatorRegistry;
+import wildliferescue.service.StaffRegistry;
 import wildliferescue.ui.ConsoleUI;
 import wildliferescue.util.AppLogger;
-import wildliferescue.service.StaffRegistry;
 
 /** Entry point. Usage: java -cp out wildliferescue.Main [dataFolder]   (default folder: data) */
 public class Main {

@@ -1,5 +1,6 @@
 package wildliferescue.validation;
 
+import wildliferescue.model.AnimalFactory;
 import java.util.Locale;
 import java.util.regex.Pattern;
 import wildliferescue.exception.ErrorType;
@@ -38,7 +39,9 @@ public final class IncidentValidator {
         if (text == null || text.trim().isEmpty()) throw new ValidationException(ErrorType.INVALID_REPORT, "Number of animals is required.");
         try {
             int n = Integer.parseInt(text.trim());
-            if (n < 1) throw new ValidationException(ErrorType.INVALID_REPORT, "Number of animals must be at least 1.");
+            if (n < 1 || n > AnimalFactory.MAX_ANIMALS) {
+                throw new ValidationException(ErrorType.INVALID_REPORT, "Number of animals must be between 1 and " + AnimalFactory.MAX_ANIMALS + ".");
+            }
             return n;
         } catch (NumberFormatException e) {
             throw new ValidationException(ErrorType.INVALID_REPORT, "Number of animals must be a whole number (got '" + text.trim() + "').");

@@ -566,3 +566,237 @@ Dec 04, 2026 11:50:13 AM wildliferescue.io.FileManager saveTeams
 INFO: Saved 25 team(s) to data\teams.csv
 Dec 04, 2026 11:50:13 AM wildliferescue.io.FileManager saveIncidents
 INFO: Saved 23 incident(s) to data\incidents.csv
+Dec 04, 2026 12:04:58 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Use 'Assign rescue team' to assign an incident.
+Dec 04, 2026 12:05:26 PM wildliferescue.service.IncidentManager updateStatus
+INFO: Incident INC-0010 status REPORTED -> PENDING_ASSIGNMENT
+Dec 04, 2026 12:05:26 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 25 team(s) to data\teams.csv
+Dec 04, 2026 12:05:26 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 23 incident(s) to data\incidents.csv
+Dec 04, 2026 12:05:56 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Incident INC-010 not found.
+Dec 04, 2026 12:11:27 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team INC-010
+Dec 04, 2026 12:11:27 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 26 team(s) to data\teams.csv
+Dec 04, 2026 12:11:27 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 23 incident(s) to data\incidents.csv
+Dec 04, 2026 12:12:49 PM wildliferescue.io.FileManager writeReport
+INFO: Report written to reports\rescue_report.txt
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0031 reported: LOW (score 16), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0029 reported: CRITICAL (score 92), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0030 reported: MEDIUM (score 41), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0034 reported: MEDIUM (score 43), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0032 reported: MEDIUM (score 39), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0033 reported: CRITICAL (score 92), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0035 reported: CRITICAL (score 74), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0036 reported: MEDIUM (score 35), status REPORTED
+Dec 04, 2026 12:13:13 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 26 team(s) to data\teams.csv
+Dec 04, 2026 12:13:13 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 31 incident(s) to data\incidents.csv
+Dec 04, 2026 6:13:49 PM wildliferescue.Main main
+INFO: Application started, data folder: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team INC-010
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T006
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T007
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T008
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T009
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T010
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T011
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T012
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T013
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T014
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T015
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T016
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T017
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T018
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T019
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T020
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T021
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T022
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T023
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T024
+Dec 04, 2026 6:13:49 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T025
+Dec 04, 2026 6:14:54 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Invalid team ID '689\' (use letters, digits, '-' or '_' only, max 20 characters).
+Dec 04, 2026 8:56:18 PM wildliferescue.Main main
+INFO: Application started, data folder: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 04, 2026 8:56:18 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 04, 2026 8:56:18 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 04, 2026 8:56:18 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 04, 2026 8:56:18 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 04, 2026 8:56:18 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 04, 2026 8:56:18 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 21: Invalid animal type 'AMPHIBIAN'. Valid types: bird, reptile, mammal, other.
+Dec 04, 2026 8:56:18 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 30: Invalid animal type 'AMPHIBIAN'. Valid types: bird, reptile, mammal, other.
+Dec 04, 2026 9:00:40 PM wildliferescue.Main main
+INFO: Application started, data folder: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T006
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T007
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T008
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T009
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T010
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T011
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T012
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T013
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T014
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T015
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T016
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T017
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T018
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T019
+Dec 04, 2026 9:00:40 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T020
+Dec 04, 2026 9:08:44 PM wildliferescue.Main main
+INFO: Application started, data folder: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T006
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T007
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T008
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T009
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T010
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T011
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T012
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T013
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T014
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T015
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T016
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T017
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T018
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T019
+Dec 04, 2026 9:08:44 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T020
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 2: invalid password hash for RC001
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 3: invalid password hash for RC002
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 4: invalid password hash for RC003
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 5: invalid password hash for RC004
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 6: invalid password hash for RC005
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 7: invalid password hash for RC006
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 8: invalid password hash for RC007
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 9: invalid password hash for RC008
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 10: invalid password hash for RC009
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 11: invalid password hash for RC010
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 12: invalid password hash for RC011
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 13: invalid password hash for RC012
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 14: invalid password hash for RC013
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 15: invalid password hash for RC014
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 16: invalid password hash for RC015
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 17: invalid password hash for RC016
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 18: invalid password hash for RC017
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 19: invalid password hash for RC018
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 20: invalid password hash for RC019
+Dec 04, 2026 9:08:44 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - coordinators.csv line 21: invalid password hash for RC020

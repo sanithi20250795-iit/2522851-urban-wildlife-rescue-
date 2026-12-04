@@ -6,7 +6,8 @@ import wildliferescue.exception.ValidationException;
 
 /** Factory that creates the right Animal subclass for an animal type. */
 public final class AnimalFactory {
-    public static final int MAX_ANIMALS = 500;
+    /** Largest number of animals accepted in one report (guards against typing mistakes such as 10000). */
+    public static final int MAX_ANIMALS = 1000;
 
     private AnimalFactory() { }
 
@@ -19,7 +20,7 @@ public final class AnimalFactory {
             case BIRD:      return new Bird(count);
             case REPTILE:   return new Reptile(count);
             case MAMMAL:    return new Mammal(count);
-            default:        return new Amphibian(count);
+            default:        return new OtherAnimal(count);
         }
     }
 }

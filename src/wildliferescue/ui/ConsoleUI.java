@@ -4,6 +4,7 @@ import java.io.PrintStream;
 import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -19,6 +20,7 @@ import wildliferescue.exception.WildlifeRescueException;
 import wildliferescue.io.FileManager;
 import wildliferescue.enums.Action;
 import wildliferescue.model.Actor;
+import wildliferescue.model.AnimalFactory;
 import wildliferescue.enums.AnimalType;
 import wildliferescue.enums.Condition;
 import wildliferescue.model.Equipment;
@@ -33,6 +35,8 @@ import wildliferescue.enums.TeamStatus;
 import wildliferescue.service.IncidentManager;
 import wildliferescue.service.CoordinatorRegistry;
 import wildliferescue.service.StaffRegistry;
+import wildliferescue.util.PasswordHasher;
+import wildliferescue.util.TextTable;
 import wildliferescue.service.ReportGenerator;
 import wildliferescue.service.TeamMatch;
 import wildliferescue.util.AppLogger;
@@ -47,6 +51,7 @@ import wildliferescue.validation.TeamValidator;
  */
 public class ConsoleUI {
     private static final Logger LOG = AppLogger.get(ConsoleUI.class);
+    private static final int MAX_LOGIN_ATTEMPTS = 3;
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     /** Validates/normalises one input line, or throws a WildlifeRescueException describing the problem. */
@@ -132,9 +137,10 @@ public class ConsoleUI {
 
     /**
      * Coordinator login: first asks whether the user is already registered.
-     * - Registered:     asks for the coordinator ID (RCXXX) and name; both must match a registered coordinator.
-     * - Not registered: asks for name, email and phone, registers them with a new auto-generated ID (RCxxx),
-     *                   shows the registration details and continues to the coordinator menu.
+     * - Registered:     asks for the coordinator ID (RCXXX) and password (3 attempts). Older accounts that have no
+     *                   password yet confirm their name and create one.
+     * - Not registered: asks for name, email, phone and a new password, registers them with a new auto-generated
+     *                   ID (RCxxx), shows the registration details and continues to the coordinator menu.
      */
     private RescueCoordinator coordinatorLogin() {
         if (askYesNo("Are you already registered as a Rescue Coordinator? (yes/no): ")) {
@@ -145,17 +151,68 @@ public class ConsoleUI {
 
     private RescueCoordinator loginExisting() {
         String id = askValid("Coordinator ID (format RCXXX, e.g. RC001): ", CoordinatorValidator::validateId);
-        String name = askValid("Your name (letters and spaces): ", IncidentValidator::validateName);
         RescueCoordinator existing = coordinators.find(id);
-        if (existing != null && existing.getName().equalsIgnoreCase(name)) {
-            out.println("  Welcome back, " + existing.getName() + ".");
-            return existing;
+        if (existing != null && !existing.hasPassword()) return createFirstPassword(existing);
+        for (int attempt = 1; attempt <= MAX_LOGIN_ATTEMPTS; attempt++) {
+            String password = readSecret("Password: ");
+            RescueCoordinator ok = coordinators.authenticate(id, password);
+            if (ok != null) {
+                out.println("  Welcome back, " + ok.getName() + ".");
+                return ok;
+            }
+            // same message whether the ID or the password is wrong, so IDs cannot be guessed from the error
+            out.println("  ! Incorrect ID or password." + (attempt < MAX_LOGIN_ATTEMPTS
+                    ? " Attempts left: " + (MAX_LOGIN_ATTEMPTS - attempt) + "." : ""));
         }
-        // same message whether the ID or the name is wrong, so IDs cannot be guessed from the error
-        out.println("  ! The details are incorrect. The ID and name do not match a registered coordinator.");
-        out.println("    If you are not registered yet, choose 'no' at the registration question to register.");
-        LOG.warning("Failed coordinator login for ID " + id);
+        LOG.warning("Failed coordinator login for ID " + id + " (" + MAX_LOGIN_ATTEMPTS + " attempts)");
+        out.println("  Too many failed attempts. Returning to the main menu.");
         return null;
+    }
+
+    /** An older account has no password yet: the person confirms their name, then creates one. */
+    private RescueCoordinator createFirstPassword(RescueCoordinator existing) {
+        out.println("  This account has no password yet. Confirm your name to create one.");
+        String name = askValid("Your name (letters and spaces): ", IncidentValidator::validateName);
+        if (!existing.getName().equalsIgnoreCase(name)) {
+            out.println("  ! The details are incorrect.");
+            LOG.warning("Failed first-password setup for " + existing.getId());
+            return null;
+        }
+        try {
+            RescueCoordinator updated = coordinators.setPassword(existing.getId(), askNewPassword());
+            coordinators.save(files, coordinatorsFile);
+            out.println("  Password saved. Welcome, " + updated.getName() + ".");
+            return updated;
+        } catch (WildlifeRescueException e) {
+            out.println("  ! " + e.getMessage());
+            return null;
+        }
+    }
+
+    /** Asks for a new password twice (rules checked immediately) and returns its salted hash. */
+    private String askNewPassword() {
+        while (true) {
+            String password = readSecret("Create a password (6-64 characters, at least one letter and one digit): ");
+            try {
+                CoordinatorValidator.validatePassword(password);
+            } catch (ValidationException e) {
+                out.println("  ! " + e.getMessage());
+                continue;
+            }
+            if (password.equals(readSecret("Confirm password: "))) return PasswordHasher.hash(password);
+            out.println("  ! The passwords do not match. Try again.");
+        }
+    }
+
+    /** Reads a password without showing it when a real console is available (IDE consoles cannot hide typing). */
+    private String readSecret(String prompt) {
+        java.io.Console console = System.console();
+        if (console != null) {
+            char[] chars = console.readPassword(prompt);
+            return chars == null ? "" : new String(chars);
+        }
+        out.print(prompt);
+        return in.nextLine();
     }
 
     /** Staff login: registered staff enter only their staff ID (STxxx); new staff are registered first. */
@@ -198,9 +255,10 @@ public class ConsoleUI {
         String name = askValid("Your name (letters and spaces): ", IncidentValidator::validateName);
         String email = askValid("Email address (must contain @): ", IncidentValidator::validateEmail);
         String phone = askValid("Contact number (10 digits): ", IncidentValidator::validatePhone);
+        String passwordHash = askNewPassword();
         RescueCoordinator created;
         try {
-            created = coordinators.registerNew(name, email, phone);
+            created = coordinators.registerNew(name, email, phone, passwordHash);
         } catch (WildlifeRescueException e) {
             out.println("  ! " + e.getMessage());
             return null;
@@ -217,7 +275,7 @@ public class ConsoleUI {
         out.println("    Name           : " + created.getName());
         out.println("    Email          : " + created.getEmail());
         out.println("    Phone          : " + created.getPhone());
-        out.println("  Please remember your ID; you will need it (with your name) to log in next time.");
+        out.println("  Please remember your ID; you will need it (with your password) to log in next time.");
         return created;
     }
 
@@ -265,16 +323,37 @@ public class ConsoleUI {
         return new Reporter(name, phone, email);
     }
 
+    /**
+     * Who is the reporter? Logged-in coordinators and staff members are already known, so they are not asked for
+     * their own details again; they are only asked if the report is on behalf of someone else (e.g. a caller).
+     */
+    private Reporter reporterForReport() {
+        if (actor instanceof Reporter) return askReporterDetails("Your");
+        if (actor instanceof RescueCoordinator || actor instanceof StaffMember) {
+            out.println("  Reporting as " + actor.getRole() + " " + actor.getName() + " (" + ((Staff) actor).getId() + ").");
+            if (askYesNo("Is this report on behalf of someone else, e.g. a caller? (yes/no): ")) {
+                return askReporterDetails("Caller's");
+            }
+            if (actor instanceof RescueCoordinator) {
+                RescueCoordinator c = (RescueCoordinator) actor;
+                return new Reporter(c.getName(), c.getPhone(), c.getEmail());
+            }
+            StaffMember s = (StaffMember) actor;
+            return new Reporter(s.getName(), s.getPhone(), s.getEmail());
+        }
+        return askReporterDetails("Reporter's");   // rescue team: no personal contact details are stored
+    }
+
     private void reportIncident() throws WildlifeRescueException {
         out.println("\n--- Report incident ---");
-        Reporter reporter = askReporterDetails(actor instanceof Reporter ? "Your" : "Reporter's");
-        String type = askValid("Animal type (bird/reptile/mammal/amphibian): ", IncidentValidator::validateAnimalType);
+        Reporter reporter = reporterForReport();
+        String type = askValid("Animal type (" + AnimalType.validNames().replace(", ", "/") + "): ", IncidentValidator::validateAnimalType);
         String condition = askValid("Condition (injured/trapped/displaced/abandoned): ", s -> Condition.fromString(s).name());
         String location = askValid("Approximate location: ", IncidentValidator::requireLocation);
-        int count = askInt("Number of animals: ", 1, 500);
-        boolean danger = askYesNo("Immediate danger to the animal(s) or public? (yes/no): ");
-        out.print("Special requirements (e.g. ladder, animal carrier; comma separated, blank for none): ");
-        String special = in.nextLine().trim();
+        int count = askInt("Number of animals (1-" + AnimalFactory.MAX_ANIMALS + "): ", 1, AnimalFactory.MAX_ANIMALS);
+        boolean danger = askYesNo("Is there danger right now to the animal(s) or to people nearby (e.g. busy road, fire, aggressive animal)? (yes/no): ");
+        String special = askValid("Special requirements, comma separated (e.g. ladder, animal carrier) or press Enter for none: ",
+                s -> { TeamValidator.parseEquipment(s, ErrorType.INVALID_REPORT); return s.trim(); });
         RescueIncident incident = manager.reportIncident(new ReportRequest(type, condition, location,
                 String.valueOf(count), danger ? "yes" : "no", special,
                 reporter.getName(), reporter.getPhone(), reporter.getEmail()));
@@ -339,9 +418,13 @@ public class ConsoleUI {
     /** Register rescue team (coordinator). The team ID is validated immediately; on error we return to the menu. */
     private void registerTeam() throws WildlifeRescueException {
         out.println("\n--- Register rescue team ---");
-        out.print("Team ID: ");
-        String id = TeamValidator.validateId(in.nextLine());
-        if (manager.hasTeam(id)) throw new ValidationException(ErrorType.INVALID_TEAM, "Team ID " + id + " already exists.");
+        String id = askValid("Team ID (letters, digits, - or _, e.g. T005): ", s -> {
+            String valid = TeamValidator.validateId(s);
+            if (manager.hasTeam(valid)) {
+                throw new ValidationException(ErrorType.INVALID_TEAM, "Team ID " + valid + " already exists. Enter a different ID.");
+            }
+            return valid;
+        });
 
         String name = askValid("Team name (letters and spaces): ", TeamValidator::validateName);
         List<String> members = new ArrayList<>();
@@ -352,7 +435,7 @@ public class ConsoleUI {
             return s;
         });
         Set<AnimalType> categories = EnumSet.noneOf(AnimalType.class);
-        askValid("Animal categories (comma separated: bird, reptile, mammal, amphibian): ", s -> {
+        askValid("Animal categories (comma separated: " + AnimalType.validNames() + "): ", s -> {
             categories.clear();
             for (String part : splitCsv(s)) categories.add(AnimalType.fromString(part));
             if (categories.isEmpty()) throw new ValidationException(ErrorType.INVALID_TEAM, "Enter at least one animal category.");
@@ -365,8 +448,12 @@ public class ConsoleUI {
             if (skills.isEmpty()) throw new ValidationException(ErrorType.INVALID_TEAM, "Enter at least one skill.");
             return s;
         });
-        out.print("Equipment (comma separated, blank for none): ");
-        Set<Equipment> equipment = Equipment.parseList(in.nextLine());
+        Set<Equipment> equipment = new TreeSet<>();
+        askValid("Equipment, comma separated (e.g. ladder, animal carrier) or press Enter for none: ", s -> {
+            equipment.clear();
+            equipment.addAll(TeamValidator.parseEquipment(s, ErrorType.INVALID_TEAM));
+            return s;
+        });
         TeamStatus status = TeamStatus.valueOf(askValid("Status (available/unavailable): ",
                 s -> TeamStatus.fromString(s).name()));
         int max = askInt("Maximum simultaneous incidents (1-" + TeamValidator.MAX_WORKLOAD + "): ", 1, TeamValidator.MAX_WORKLOAD);
@@ -397,8 +484,18 @@ public class ConsoleUI {
             manager.markPendingAssignment(incident);
             out.println("  No suitable team is available -> status: " + incident.getStatus());
         } else {
-            out.println("  Suitable teams (best first):");
-            for (TeamMatch m : matches) out.println("    " + m);
+            out.println("  Suitable teams for " + incident.getIncidentId() + " (best match first):");
+            List<String> headers = Arrays.asList("RANK", "TEAM ID", "TEAM NAME", "WORKLOAD", "MATCH", "EQUIPMENT");
+            List<List<String>> rows = new ArrayList<>();
+            int rank = 1;
+            for (TeamMatch m : matches) {
+                RescueTeam t = m.getTeam();
+                rows.add(Arrays.asList(String.valueOf(rank++), t.getId(), t.getName(),
+                        t.getCurrentLoad() + "/" + t.getMaxSimultaneousIncidents(), String.valueOf(m.getScore()),
+                        t.getEquipment().isEmpty() ? "-" : Equipment.join(t.getEquipment(), ", ")));
+            }
+            for (String line : TextTable.render(headers, rows).split("\n")) out.println("  " + line);
+            out.println("  WORKLOAD = incidents now / maximum.  MATCH = suitability score (higher is better).");
         }
         return matches;
     }
@@ -424,8 +521,13 @@ public class ConsoleUI {
             out.println("  Nothing to update here (a coordinator assigns teams to " + incident.getStatus() + " incidents).");
             return;
         }
-        out.println("  Allowed new statuses: " + options);
-        IncidentStatus next = IncidentStatus.fromString(askNonEmpty("New status: "));
+        List<IncidentStatus> choices = new ArrayList<>(options);
+        out.println("  " + incident.getIncidentId() + " is currently " + incident.getStatus() + ". Move it to:");
+        for (int n = 0; n < choices.size(); n++) out.println("    " + (n + 1) + ". " + choices.get(n));
+        out.println("    0. Cancel");
+        int pick = askInt("Choice: ", 0, choices.size());
+        if (pick == 0) return;
+        IncidentStatus next = choices.get(pick - 1);
         manager.updateStatus(incident.getIncidentId(), next);
         out.println("  " + incident.getIncidentId() + " is now " + next + ".");
         persist();
@@ -454,6 +556,7 @@ public class ConsoleUI {
     private void persist() {
         try {
             manager.saveData(files, teamsFile, incidentsFile);
+            out.println("  (Saved to " + teamsFile.getFileName() + " and " + incidentsFile.getFileName() + ")");
         } catch (DataFileException e) {
             out.println("  ! WARNING: data could not be saved: " + e.getMessage());
             LOG.severe("Save failed: " + e.getMessage());

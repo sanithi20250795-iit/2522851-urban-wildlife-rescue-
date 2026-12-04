@@ -11,9 +11,28 @@ public final class TeamValidator {
     private static final Pattern ID = Pattern.compile("^[A-Za-z0-9_-]{1,20}$");
     private static final Pattern LETTERS_AND_SPACES = Pattern.compile("^\\p{L}[\\p{L} ]*$");
     private static final Pattern SKILL = Pattern.compile("^\\p{L}[\\p{L} -]*$");
+    private static final Pattern EQUIPMENT = Pattern.compile("^\\p{L}[\\p{L}0-9 -]{0,39}$");
     public static final int MAX_WORKLOAD = 20;
 
     private TeamValidator() { }
+
+    /**
+     * Parses equipment typed as a comma separated list (e.g. "ladder, animal carrier"); blank means none.
+     * Anything else (semicolons, empty items such as "a,,b", symbols) is rejected with the given error type.
+     */
+    public static java.util.Set<wildliferescue.model.Equipment> parseEquipment(String text, ErrorType type) throws ValidationException {
+        java.util.Set<wildliferescue.model.Equipment> result = new java.util.TreeSet<>();
+        if (text == null || text.trim().isEmpty()) return result;
+        for (String part : text.split(",", -1)) {
+            String item = part.trim();
+            if (!EQUIPMENT.matcher(item).matches()) {
+                throw new ValidationException(type, "Equipment must be separated by commas only, e.g. ladder, animal carrier "
+                        + "(letters, numbers, spaces and hyphens). Problem with '" + item + "'.");
+            }
+            result.add(new wildliferescue.model.Equipment(item));
+        }
+        return result;
+    }
 
     public static String validateId(String id) throws ValidationException {
         if (id == null || id.trim().isEmpty()) throw new ValidationException(ErrorType.INVALID_TEAM, "Team ID is required.");

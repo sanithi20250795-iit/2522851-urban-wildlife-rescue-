@@ -14,6 +14,7 @@ import wildliferescue.exception.WildlifeRescueException;
 import wildliferescue.io.FileManager;
 import wildliferescue.io.LoadResult;
 import wildliferescue.model.RescueCoordinator;
+import wildliferescue.util.PasswordHasher;
 import wildliferescue.validation.CoordinatorValidator;
 
 /** Keeps the registered rescue coordinators (loaded from / saved to coordinators.csv). */
@@ -46,10 +47,25 @@ public class CoordinatorRegistry {
     }
 
     /** Generates a new ID and registers the coordinator in one step, so two registrations cannot get the same ID. */
-    public synchronized RescueCoordinator registerNew(String name, String email, String phone) throws WildlifeRescueException {
-        RescueCoordinator c = new RescueCoordinator(nextId(), name, email, phone);
+    public synchronized RescueCoordinator registerNew(String name, String email, String phone, String passwordHash) throws WildlifeRescueException {
+        RescueCoordinator c = new RescueCoordinator(nextId(), name, email, phone, passwordHash);
         register(c);
         return c;
+    }
+
+    /** Returns the coordinator if the ID exists and the password is correct, otherwise null. */
+    public RescueCoordinator authenticate(String id, String password) {
+        RescueCoordinator c = find(id);
+        return c != null && c.hasPassword() && PasswordHasher.verify(password, c.getPasswordHash()) ? c : null;
+    }
+
+    /** Sets the (already hashed) password of an existing coordinator, e.g. an older account without one. */
+    public synchronized RescueCoordinator setPassword(String id, String passwordHash) throws ValidationException {
+        RescueCoordinator old = find(id);
+        if (old == null) throw new ValidationException(ErrorType.INVALID_COORDINATOR, "Coordinator " + id + " is not registered.");
+        RescueCoordinator updated = new RescueCoordinator(old.getId(), old.getName(), old.getEmail(), old.getPhone(), passwordHash);
+        coordinators.put(key(id), updated);
+        return updated;
     }
 
     public List<RescueCoordinator> getAll() {

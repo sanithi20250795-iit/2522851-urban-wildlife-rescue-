@@ -20,6 +20,9 @@ import wildliferescue.io.FileManager;
 import wildliferescue.io.LoadResult;
 import wildliferescue.model.*;
 import wildliferescue.service.*;
+import wildliferescue.util.PasswordHasher;
+import wildliferescue.util.TextTable;
+import wildliferescue.validation.*;
 import wildliferescue.validation.ReportRequest;
 
 /**
@@ -344,6 +347,170 @@ public class TestRunner {
             CoordinatorRegistry reg = new CoordinatorRegistry();
             eq(3, reg.load(new FileManager(), dir.resolve("c.csv")).size());
             eq(1, reg.getAll().size());
+        });
+        test("Staff: register gets ID ST001, ID format checked, unknown ID not found", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            StaffRegistry reg = new StaffRegistry(dir.resolve("staff.csv"));
+            StaffMember a = reg.registerNew("Nimal Silva", "nimal@example.com", "0711234567");
+            StaffMember b = reg.registerNew("Amali Perera", "amali@example.com", "0779876543");
+            eq("ST001", a.getId());
+            eq("ST002", b.getId());
+            eq("ST001", StaffRegistry.validateId(" st001 "));                       // normalised to upper case
+            thrown(ValidationException.class, ErrorType.INVALID_STAFF, () -> StaffRegistry.validateId("XX1"));
+            thrown(ValidationException.class, ErrorType.INVALID_STAFF, () -> StaffRegistry.validateId(""));
+            check(reg.find("ST001") != null && reg.find("st002") != null, "registered IDs are found");
+            check(reg.find("ST009") == null, "unknown ID is not found");
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> reg.registerNew("Bad1 Name", "x@example.com", "0711234567"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> reg.registerNew("Good Name", "x@example.com", "123"));
+        });
+        test("Staff: saved to staff.csv and loaded back; bad rows reported; staff may only report and view", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            Path file = dir.resolve("staff.csv");
+            StaffRegistry reg = new StaffRegistry(file);
+            reg.registerNew("Nimal Silva", "nimal@example.com", "0711234567");
+            reg.save();
+            StaffRegistry back = new StaffRegistry(file);
+            eq(0, back.load().size());
+            eq("Nimal Silva", back.find("ST001").getName());
+            eq("ST002", back.registerNew("Next Person", "n@example.com", "0711111111").getId()); // numbering continues
+            eq(0, new StaffRegistry(dir.resolve("none.csv")).load().size());       // missing file = nobody registered
+            Files.write(dir.resolve("bad.csv"), Arrays.asList("staffId,name,email,phone",
+                    "ST001,Good Name,g@example.com,0771234567", "BAD1,Good Name,g@example.com,0771234567",
+                    "ST002,Good Name,no-at-sign,0771234567", "ST001,Dup Name,d@example.com,0771234567"));
+            StaffRegistry loaded = new StaffRegistry(dir.resolve("bad.csv"));
+            eq(3, loaded.load().size());
+            StaffMember m = loaded.find("ST001");
+            check(m.canPerform(Action.REPORT_INCIDENT) && m.canPerform(Action.VIEW_INCIDENT), "can report and view");
+            check(!m.canPerform(Action.ASSIGN_TEAM) && !m.canPerform(Action.REGISTER_TEAM)
+                    && !m.canPerform(Action.UPDATE_STATUS) && !m.canPerform(Action.GENERATE_REPORT), "cannot assign, register, update or report");
+        });
+
+        test("Animal: bird, mammal, reptile and 'other' (one class for any other animal)", () -> {
+            eq(8, AnimalFactory.create("bird", 1).getBaseUrgency());
+            eq(4, AnimalFactory.create("reptile", 1).getBaseUrgency());
+            eq(6, AnimalFactory.create("mammal", 1).getBaseUrgency());
+            Animal other = AnimalFactory.create("Other", 3);
+            check(other instanceof OtherAnimal, "other animals use OtherAnimal");
+            eq(AnimalType.OTHER, other.getType());
+            eq(5, other.getBaseUrgency());
+            eq("general-handling", other.getRequiredSkill());
+            thrown(ValidationException.class, ErrorType.INVALID_ANIMAL_TYPE, () -> AnimalFactory.create("amphibian", 1));
+            thrown(ValidationException.class, ErrorType.INVALID_ANIMAL_TYPE, () -> AnimalFactory.create("", 1));
+        });
+        test("Animal count: 1 to 1000 accepted; outside that rejected; only the first 10 animals add to the score", () -> {
+            eq(1, AnimalFactory.create("bird", 1).getCount());
+            eq(AnimalFactory.MAX_ANIMALS, AnimalFactory.create("bird", AnimalFactory.MAX_ANIMALS).getCount());
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> AnimalFactory.create("bird", 0));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> AnimalFactory.create("bird", AnimalFactory.MAX_ANIMALS + 1));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> IncidentValidator.parseCount("1001"));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> IncidentValidator.parseCount("abc"));
+            eq(1000, IncidentValidator.parseCount("1000"));
+            PriorityCalculator calc = new PriorityCalculator();
+            int one = calc.calculateScore(incident("C", new Bird(1), Condition.INJURED, "Road", false));
+            int ten = calc.calculateScore(incident("A", new Bird(10), Condition.INJURED, "Road", false));
+            int many = calc.calculateScore(incident("B", new Bird(400), Condition.INJURED, "Road", false));
+            check(ten > one, "more animals raise the score up to the cap");
+            eq(ten, many);
+        });
+        test("Equipment: must be comma separated; other formats are rejected", () -> {
+            eq(2, TeamValidator.parseEquipment("ladder, animal carrier", ErrorType.INVALID_TEAM).size());
+            eq(0, TeamValidator.parseEquipment("   ", ErrorType.INVALID_TEAM).size());
+            eq(1, TeamValidator.parseEquipment("Ladder, LADDER", ErrorType.INVALID_TEAM).size());
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> TeamValidator.parseEquipment("ladder;rope", ErrorType.INVALID_TEAM));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> TeamValidator.parseEquipment("ladder,,rope", ErrorType.INVALID_TEAM));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> TeamValidator.parseEquipment("ladder, 123", ErrorType.INVALID_TEAM));
+            thrown(ValidationException.class, ErrorType.INVALID_REPORT, () -> TeamValidator.parseEquipment("rope!", ErrorType.INVALID_REPORT));
+        });
+        test("Team registration: invalid or duplicate team ID is rejected", () -> {
+            IncidentManager m = managerWithTeams();
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> TeamValidator.validateId("T9 bad!"));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> TeamValidator.validateId(""));
+            check(m.hasTeam("T1"), "existing team is found");
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> m.registerTeam(team("T1", TeamStatus.AVAILABLE, 1, AnimalType.BIRD)));
+        });
+        test("Table: every line has the same width and shows headers and cells", () -> {
+            String t = TextTable.render(Arrays.asList("RANK", "TEAM"),
+                    Arrays.asList(Arrays.asList("1", "T001"), Arrays.asList("2", "Frog Squad")));
+            String[] lines = t.split("\n");
+            eq(6, lines.length);
+            for (String l : lines) eq(lines[0].length(), l.length());
+            check(t.contains("RANK") && t.contains("Frog Squad"), "headers and cells are shown");
+        });
+        test("Saving: a new team and a new incident are written to the CSV files straight away", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            Path teams = dir.resolve("teams.csv");
+            Path incidents = dir.resolve("incidents.csv");
+            FileManager files = new FileManager();
+            IncidentManager m = new IncidentManager();
+            m.registerTeam(team("T9", TeamStatus.AVAILABLE, 2, AnimalType.OTHER));
+            m.saveData(files, teams, incidents);
+            check(new String(Files.readAllBytes(teams)).contains("T9"), "team is in teams.csv");
+            RescueIncident i = m.reportIncident(req("other", "trapped", "Garden Lane", "3", "no", "", "Sam", "0771234567"));
+            m.saveData(files, teams, incidents);
+            check(new String(Files.readAllBytes(incidents)).contains(i.getIncidentId()), "incident is in incidents.csv");
+            IncidentManager again = new IncidentManager();
+            eq(0, again.loadData(files, teams, incidents).size());
+            eq(AnimalType.OTHER, again.getIncident(i.getIncidentId()).getAnimal().getType());
+        });
+        test("Status: assigned -> in progress -> completed frees the team; completed cannot change again", () -> {
+            IncidentManager m = managerWithTeams();
+            RescueIncident i = m.reportIncident(req("bird", "injured", "Rooftop", "1", "yes", "", "Sam", "0771234567"));
+            String id = i.getIncidentId();
+            m.assignTeam(id, "T1");
+            eq(IncidentStatus.ASSIGNED, i.getStatus());
+            eq(1, m.getTeam("T1").getCurrentLoad());
+            check(IncidentStatus.ASSIGNED.nextStatuses().contains(IncidentStatus.IN_PROGRESS)
+                    && IncidentStatus.ASSIGNED.nextStatuses().contains(IncidentStatus.COMPLETED), "assigned may move on");
+            m.updateStatus(id, IncidentStatus.IN_PROGRESS);
+            m.updateStatus(id, IncidentStatus.COMPLETED);
+            eq(0, m.getTeam("T1").getCurrentLoad());
+            thrown(ValidationException.class, ErrorType.INVALID_STATUS, () -> m.updateStatus(id, IncidentStatus.IN_PROGRESS));
+        });
+
+        test("Password: salted hash verifies, differs each time; wrong or malformed values are rejected", () -> {
+            String h1 = PasswordHasher.hash("Rescue123");
+            String h2 = PasswordHasher.hash("Rescue123");
+            check(!h1.equals(h2), "each hash has its own salt");
+            check(!h1.contains("Rescue123"), "password is not stored in the clear");
+            check(PasswordHasher.verify("Rescue123", h1) && PasswordHasher.verify("Rescue123", h2), "correct password verifies");
+            check(!PasswordHasher.verify("rescue123", h1) && !PasswordHasher.verify("", h1), "wrong password rejected");
+            check(!PasswordHasher.verify("Rescue123", "garbage") && !PasswordHasher.verify("Rescue123", null), "malformed stored value rejected");
+            check(PasswordHasher.isValidStored(h1) && !PasswordHasher.isValidStored("a:b"), "stored format is checked");
+        });
+        test("Password rules: 6-64 characters, at least one letter and one digit, no spaces", () -> {
+            eq("Abc123", CoordinatorValidator.validatePassword("Abc123"));
+            for (String bad : new String[] {"", "Ab1", "abcdefgh", "12345678", "abc 1234", "a1" + new String(new char[70]).replace('\0', 'a')}) {
+                thrown(ValidationException.class, ErrorType.INVALID_COORDINATOR, () -> CoordinatorValidator.validatePassword(bad));
+            }
+        });
+        test("Coordinator password: only the hash is saved; login checks it; older accounts can set one", () -> {
+            Path dir = Files.createTempDirectory("wildlife-test");
+            Path file = dir.resolve("c.csv");
+            FileManager fm = new FileManager();
+            CoordinatorRegistry reg = new CoordinatorRegistry();
+            RescueCoordinator c = reg.registerNew("Amy Lee", "amy@example.com", "0711111111", PasswordHasher.hash("Amy12345"));
+            eq("RC001", c.getId());
+            check(reg.authenticate("rc001", "Amy12345") != null, "right password logs in");
+            check(reg.authenticate("RC001", "wrong123") == null, "wrong password rejected");
+            check(reg.authenticate("RC009", "Amy12345") == null, "unknown ID rejected");
+            reg.save(fm, file);
+            String text = new String(Files.readAllBytes(file));
+            check(!text.contains("Amy12345") && text.contains("passwordHash"), "file holds the hash only");
+            CoordinatorRegistry back = new CoordinatorRegistry();
+            eq(0, back.load(fm, file).size());
+            check(back.authenticate("RC001", "Amy12345") != null, "password still works after reload");
+            Files.write(dir.resolve("old.csv"), Arrays.asList("coordinatorId,name,email,phone",
+                    "RC001,Kamal Perera,k@example.com,0771234567"));
+            CoordinatorRegistry old = new CoordinatorRegistry();
+            eq(0, old.load(fm, dir.resolve("old.csv")).size());
+            check(!old.find("RC001").hasPassword(), "older account has no password yet");
+            check(old.authenticate("RC001", "anything1") == null, "cannot log in without a password");
+            old.setPassword("RC001", PasswordHasher.hash("Kamal123"));
+            check(old.authenticate("RC001", "Kamal123") != null, "password can be set");
+            thrown(ValidationException.class, ErrorType.INVALID_COORDINATOR, () -> old.setPassword("RC009", "x"));
+            Files.write(dir.resolve("bad.csv"), Arrays.asList("coordinatorId,name,email,phone,passwordHash",
+                    "RC001,Good Name,g@example.com,0771234567,notahash"));
+            eq(1, new CoordinatorRegistry().load(fm, dir.resolve("bad.csv")).size());
         });
 
         // --- result
