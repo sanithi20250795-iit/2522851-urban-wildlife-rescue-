@@ -1,39 +1,51 @@
 URBAN WILDLIFE RESCUE REPORT
-Generated: 2026-12-04 12:12:49
+Generated: 2026-12-05 09:18:54
 ============================================================
 
 COMPLETED INCIDENTS
-  INC-0022  MEDIUM   32  COMPLETED           1 x MAMMAL     Residential area, Nugegoda  [team T002]
+  INC-0022  LOW      23  COMPLETED           1 x MAMMAL     Residential area, Nugegoda  [team T008]
   INC-0003  LOW      16  COMPLETED           1 x REPTILE    Garden Lane  [team T002]
 
 IN PROGRESS / ASSIGNED INCIDENTS
-  INC-0019  CRITICAL 93  ASSIGNED            8 x MAMMAL     Flooded area, Peliyagoda  [team T001]
-  INC-0008  CRITICAL 91  ASSIGNED            5 x BIRD       Electricity pole near school, Wattala  [team T003]
-  INC-0006  CRITICAL 85  ASSIGNED            2 x MAMMAL     Inside a drainage pipe, Colombo  [team T001]
-  INC-0013  HIGH     65  ASSIGNED            4 x BIRD       Near university building, Kelaniya  [team T001]
+  INC-0008  CRITICAL 93  ASSIGNED            5 x BIRD       Electricity pole near school, Wattala  [team T001]
+  INC-0006  CRITICAL 78  ASSIGNED            2 x MAMMAL     Inside a drainage pipe, Colombo  [team T003]
+  INC-0019  HIGH     67  ASSIGNED            8 x MAMMAL     Flooded area, Peliyagoda  [team T003]
   INC-0028  HIGH     65  ASSIGNED            8 x REPTILE    pilapitiya  [team T002]
-  INC-0024  MEDIUM   45  ASSIGNED            15 x BIRD      Near residential buildings, Dehiwala  [team T001]
-  INC-0011  MEDIUM   35  ASSIGNED            2 x MAMMAL     Near bus station, Kadawatha  [team T002]
+  INC-0013  MEDIUM   46  ASSIGNED            4 x BIRD       Near university building, Kelaniya  [team T016]
+  INC-0024  MEDIUM   38  ASSIGNED            15 x BIRD      Near residential buildings, Dehiwala  [team T001]
+  INC-0030  MEDIUM   37  ASSIGNED            4 x REPTILE    well road  [team T007]
+  INC-0011  MEDIUM   33  ASSIGNED            2 x MAMMAL     Near bus station, Kadawatha  [team T008]
 
 PENDING INCIDENTS (awaiting a team)
-  INC-0016  CRITICAL 95  REPORTED            1 x REPTILE    Inside house kitchen, Kiribathgoda
   INC-0001  CRITICAL 92  REPORTED            2 x BIRD       Rooftop of Central Library, Main Street
+  INC-0031  CRITICAL 92  REPORTED            2 x BIRD       Rooftop of City Library
+  INC-0035  CRITICAL 92  REPORTED            3 x MAMMAL     Highway 5 near the bridge
   INC-0027  CRITICAL 91  REPORTED            45 x MAMMAL    Colombo
-  INC-0014  CRITICAL 89  REPORTED            1 x MAMMAL     Abandoned building, Colombo
-  INC-0005  CRITICAL 88  REPORTED            3 x BIRD       Near Kelaniya Temple, Kelaniya
-  INC-0023  CRITICAL 87  REPORTED            2 x REPTILE    Inside a warehouse, Orugodawatta
-  INC-0012  CRITICAL 82  REPORTED            1 x REPTILE    Main road near Ja-Ela
-  INC-0010  MEDIUM   42  PENDING_ASSIGNMENT  12 x BIRD      Public park, Colombo 07
+  INC-0012  CRITICAL 86  PENDING_ASSIGNMENT  1 x REPTILE    Main road near Ja-Ela
+  INC-0005  CRITICAL 79  REPORTED            3 x BIRD       Near Kelaniya Temple, Kelaniya
+  INC-0023  CRITICAL 76  PENDING_ASSIGNMENT  2 x REPTILE    Inside a warehouse, Orugodawatta
+  INC-0037  CRITICAL 74  REPORTED            1 x REPTILE    Warehouse Nine, Industrial Estate
+  INC-0014  HIGH     68  PENDING_ASSIGNMENT  1 x MAMMAL     Abandoned building, Colombo
+  INC-0016  HIGH     66  PENDING_ASSIGNMENT  1 x REPTILE    Inside house kitchen, Kiribathgoda
+  INC-0029  HIGH     58  REPORTED            4 x OTHER      Colombo
+  INC-0039  HIGH     54  REPORTED            4 x MAMMAL     temple road, kasugasthota
+  INC-0036  MEDIUM   43  REPORTED            12 x OTHER     Pond behind the market
   INC-0002  MEDIUM   41  REPORTED            1 x MAMMAL     Storm drain on Oak Street
-  INC-0026  MEDIUM   39  REPORTED            5 x REPTILE    one lake road
+  INC-0032  MEDIUM   41  REPORTED            1 x MAMMAL     Storm drain on Oak Street
+  INC-0026  MEDIUM   39  PENDING_ASSIGNMENT  5 x REPTILE    one lake road
+  INC-0033  MEDIUM   39  REPORTED            4 x BIRD       Primary school playground
   INC-0004  MEDIUM   38  REPORTED            400 x BIRD     kelaniya
-  INC-0025  MEDIUM   32  REPORTED            6 x AMPHIBIAN  near the bolgoda lake
-  INC-0020  LOW      28  REPORTED            3 x REPTILE    Near paddy field, Biyagama
-  INC-0007  LOW      25  REPORTED            1 x REPTILE    Residential garden, Gampaha
+  INC-0010  MEDIUM   38  PENDING_ASSIGNMENT  12 x BIRD      Public park, Colombo 07
+  INC-0040  MEDIUM   37  REPORTED            9 x REPTILE    near the lake
+  INC-0038  MEDIUM   35  REPORTED            2 x MAMMAL     Riverside Park
+  INC-0025  MEDIUM   32  REPORTED            6 x OTHER      near the bolgoda lake
+  INC-0020  LOW      20  PENDING_ASSIGNMENT  3 x REPTILE    Near paddy field, Biyagama
+  INC-0007  LOW      16  PENDING_ASSIGNMENT  1 x REPTILE    Residential garden, Gampaha
+  INC-0034  LOW      16  REPORTED            1 x REPTILE    Garden Lane
 
 SUMMARY
-  Total incidents : 23
+  Total incidents : 35
   Completed       : 2
-  Pending         : 14
-  Active          : 7
+  Pending         : 25
+  Active          : 8
 

@@ -36,7 +36,6 @@ import wildliferescue.model.RescueIncident;
 import wildliferescue.model.RescueTeam;
 import wildliferescue.enums.TeamStatus;
 import wildliferescue.util.AppLogger;
-import wildliferescue.util.PasswordHasher;
 import wildliferescue.validation.CoordinatorValidator;
 import wildliferescue.validation.IncidentValidator;
 import wildliferescue.validation.TeamValidator;
@@ -52,7 +51,7 @@ public class FileManager {
     static final String[] INCIDENT_HEADER = {"incidentId", "animalType", "condition", "location", "animalCount",
             "immediateDanger", "specialRequirements", "reporterName", "reporterPhone", "reporterEmail", "reportedAt",
             "priorityScore", "priority", "status", "assignedTeamId"};
-    static final String[] COORDINATOR_HEADER = {"coordinatorId", "name", "email", "phone", "passwordHash"};
+    static final String[] COORDINATOR_HEADER = {"coordinatorId", "name", "email", "phone", "password"};
     /** Older files without the password column are still accepted (those accounts set a password at first login). */
     private static final String[] COORDINATOR_HEADER_OLD = {"coordinatorId", "name", "email", "phone"};
     static final String[] TEAM_HEADER = {"teamId", "name", "members", "animalCategories", "skills",
@@ -117,12 +116,16 @@ public class FileManager {
                 if (c.size() != expectedColumns) {
                     throw new DataFileException(ErrorType.INVALID_CSV, "expected " + expectedColumns + " columns but found " + c.size());
                 }
-                String hash = c.size() > 4 && !c.get(4).trim().isEmpty() ? c.get(4).trim() : null;
-                if (hash != null && !PasswordHasher.isValidStored(hash)) {
-                    throw new DataFileException(ErrorType.INVALID_CSV, "invalid password hash for " + c.get(0));
+                String password = c.size() > 4 && !c.get(4).trim().isEmpty() ? c.get(4).trim() : null;
+                if (password != null) {
+                    try {
+                        CoordinatorValidator.validatePassword(password);
+                    } catch (WildlifeRescueException e) {
+                        throw new DataFileException(ErrorType.INVALID_CSV, "invalid password for " + c.get(0) + " (" + e.getMessage() + ")");
+                    }
                 }
                 RescueCoordinator coordinator = new RescueCoordinator(CoordinatorValidator.validateId(c.get(0)),
-                        IncidentValidator.validateName(c.get(1)), c.get(2), c.get(3), hash);
+                        IncidentValidator.validateName(c.get(1)), c.get(2), c.get(3), password);
                 CoordinatorValidator.validate(coordinator);
                 if (!seenIds.add(coordinator.getId())) throw new DataFileException(ErrorType.INVALID_CSV, "duplicate coordinator ID " + coordinator.getId());
                 result.addItem(coordinator);
@@ -218,7 +221,7 @@ public class FileManager {
         lines.add(String.join(",", COORDINATOR_HEADER));
         for (RescueCoordinator c : coordinators) {
             lines.add(toCsvLine(Arrays.asList(c.getId(), c.getName(), c.getEmail(), c.getPhone(),
-                    c.hasPassword() ? c.getPasswordHash() : "")));
+                    c.hasPassword() ? c.getPassword() : "")));
         }
         writeAtomically(file, lines);
         LOG.info("Saved " + coordinators.size() + " coordinator(s) to " + file);

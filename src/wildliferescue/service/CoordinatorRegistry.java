@@ -14,7 +14,6 @@ import wildliferescue.exception.WildlifeRescueException;
 import wildliferescue.io.FileManager;
 import wildliferescue.io.LoadResult;
 import wildliferescue.model.RescueCoordinator;
-import wildliferescue.util.PasswordHasher;
 import wildliferescue.validation.CoordinatorValidator;
 
 /** Keeps the registered rescue coordinators (loaded from / saved to coordinators.csv). */
@@ -47,8 +46,8 @@ public class CoordinatorRegistry {
     }
 
     /** Generates a new ID and registers the coordinator in one step, so two registrations cannot get the same ID. */
-    public synchronized RescueCoordinator registerNew(String name, String email, String phone, String passwordHash) throws WildlifeRescueException {
-        RescueCoordinator c = new RescueCoordinator(nextId(), name, email, phone, passwordHash);
+    public synchronized RescueCoordinator registerNew(String name, String email, String phone, String password) throws WildlifeRescueException {
+        RescueCoordinator c = new RescueCoordinator(nextId(), name, email, phone, password);
         register(c);
         return c;
     }
@@ -56,14 +55,14 @@ public class CoordinatorRegistry {
     /** Returns the coordinator if the ID exists and the password is correct, otherwise null. */
     public RescueCoordinator authenticate(String id, String password) {
         RescueCoordinator c = find(id);
-        return c != null && c.hasPassword() && PasswordHasher.verify(password, c.getPasswordHash()) ? c : null;
+        return c != null && c.hasPassword() && c.getPassword().equals(password) ? c : null;
     }
 
-    /** Sets the (already hashed) password of an existing coordinator, e.g. an older account without one. */
-    public synchronized RescueCoordinator setPassword(String id, String passwordHash) throws ValidationException {
+    /** Sets the password of an existing coordinator, e.g. an older account without one. */
+    public synchronized RescueCoordinator setPassword(String id, String password) throws ValidationException {
         RescueCoordinator old = find(id);
         if (old == null) throw new ValidationException(ErrorType.INVALID_COORDINATOR, "Coordinator " + id + " is not registered.");
-        RescueCoordinator updated = new RescueCoordinator(old.getId(), old.getName(), old.getEmail(), old.getPhone(), passwordHash);
+        RescueCoordinator updated = new RescueCoordinator(old.getId(), old.getName(), old.getEmail(), old.getPhone(), password);
         coordinators.put(key(id), updated);
         return updated;
     }

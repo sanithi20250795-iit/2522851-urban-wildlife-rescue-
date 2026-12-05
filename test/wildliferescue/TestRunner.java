@@ -20,7 +20,6 @@ import wildliferescue.io.FileManager;
 import wildliferescue.io.LoadResult;
 import wildliferescue.model.*;
 import wildliferescue.service.*;
-import wildliferescue.util.PasswordHasher;
 import wildliferescue.util.TextTable;
 import wildliferescue.validation.*;
 import wildliferescue.validation.ReportRequest;
@@ -436,6 +435,14 @@ public class TestRunner {
             for (String l : lines) eq(lines[0].length(), l.length());
             check(t.contains("RANK") && t.contains("Frog Squad"), "headers and cells are shown");
         });
+        test("Table: cells with several items are shown one per line and stay aligned", () -> {
+            String t = TextTable.render(Arrays.asList("TEAM", "SKILLS"),
+                    Arrays.asList(Arrays.asList("T001", "first-aid\nbird-handling"), Arrays.asList("T002", "first-aid")));
+            String[] lines = t.split("\n");
+            for (String l : lines) eq(lines[0].length(), l.length());
+            check(t.contains("| first-aid") && t.contains("bird-handling"), "each item has its own line");
+            eq(8, lines.length);   // border, header, border, 2 lines for T001, border, T002, border
+        });
         test("Saving: a new team and a new incident are written to the CSV files straight away", () -> {
             Path dir = Files.createTempDirectory("wildlife-test");
             Path teams = dir.resolve("teams.csv");
@@ -467,35 +474,25 @@ public class TestRunner {
             thrown(ValidationException.class, ErrorType.INVALID_STATUS, () -> m.updateStatus(id, IncidentStatus.IN_PROGRESS));
         });
 
-        test("Password: salted hash verifies, differs each time; wrong or malformed values are rejected", () -> {
-            String h1 = PasswordHasher.hash("Rescue123");
-            String h2 = PasswordHasher.hash("Rescue123");
-            check(!h1.equals(h2), "each hash has its own salt");
-            check(!h1.contains("Rescue123"), "password is not stored in the clear");
-            check(PasswordHasher.verify("Rescue123", h1) && PasswordHasher.verify("Rescue123", h2), "correct password verifies");
-            check(!PasswordHasher.verify("rescue123", h1) && !PasswordHasher.verify("", h1), "wrong password rejected");
-            check(!PasswordHasher.verify("Rescue123", "garbage") && !PasswordHasher.verify("Rescue123", null), "malformed stored value rejected");
-            check(PasswordHasher.isValidStored(h1) && !PasswordHasher.isValidStored("a:b"), "stored format is checked");
-        });
         test("Password rules: 6-64 characters, at least one letter and one digit, no spaces", () -> {
             eq("Abc123", CoordinatorValidator.validatePassword("Abc123"));
             for (String bad : new String[] {"", "Ab1", "abcdefgh", "12345678", "abc 1234", "a1" + new String(new char[70]).replace('\0', 'a')}) {
                 thrown(ValidationException.class, ErrorType.INVALID_COORDINATOR, () -> CoordinatorValidator.validatePassword(bad));
             }
         });
-        test("Coordinator password: only the hash is saved; login checks it; older accounts can set one", () -> {
+        test("Coordinator password: saved with the account; login checks it; older accounts can set one", () -> {
             Path dir = Files.createTempDirectory("wildlife-test");
             Path file = dir.resolve("c.csv");
             FileManager fm = new FileManager();
             CoordinatorRegistry reg = new CoordinatorRegistry();
-            RescueCoordinator c = reg.registerNew("Amy Lee", "amy@example.com", "0711111111", PasswordHasher.hash("Amy12345"));
+            RescueCoordinator c = reg.registerNew("Amy Lee", "amy@example.com", "0711111111", "Amy12345");
             eq("RC001", c.getId());
             check(reg.authenticate("rc001", "Amy12345") != null, "right password logs in");
             check(reg.authenticate("RC001", "wrong123") == null, "wrong password rejected");
             check(reg.authenticate("RC009", "Amy12345") == null, "unknown ID rejected");
             reg.save(fm, file);
             String text = new String(Files.readAllBytes(file));
-            check(!text.contains("Amy12345") && text.contains("passwordHash"), "file holds the hash only");
+            check(text.contains("Amy12345") && text.contains("coordinatorId,name,email,phone,password"), "file holds the password column");
             CoordinatorRegistry back = new CoordinatorRegistry();
             eq(0, back.load(fm, file).size());
             check(back.authenticate("RC001", "Amy12345") != null, "password still works after reload");
@@ -505,11 +502,11 @@ public class TestRunner {
             eq(0, old.load(fm, dir.resolve("old.csv")).size());
             check(!old.find("RC001").hasPassword(), "older account has no password yet");
             check(old.authenticate("RC001", "anything1") == null, "cannot log in without a password");
-            old.setPassword("RC001", PasswordHasher.hash("Kamal123"));
+            old.setPassword("RC001", "Kamal123");
             check(old.authenticate("RC001", "Kamal123") != null, "password can be set");
             thrown(ValidationException.class, ErrorType.INVALID_COORDINATOR, () -> old.setPassword("RC009", "x"));
-            Files.write(dir.resolve("bad.csv"), Arrays.asList("coordinatorId,name,email,phone,passwordHash",
-                    "RC001,Good Name,g@example.com,0771234567,notahash"));
+            Files.write(dir.resolve("bad.csv"), Arrays.asList("coordinatorId,name,email,phone,password",
+                    "RC001,Good Name,g@example.com,0771234567,weak"));
             eq(1, new CoordinatorRegistry().load(fm, dir.resolve("bad.csv")).size());
         });
 

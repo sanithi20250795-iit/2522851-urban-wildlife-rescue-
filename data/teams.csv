@@ -1,21 +1,22 @@
 teamId,name,members,animalCategories,skills,equipment,status,maxIncidents
-T001,Aerial Avian Unit,Nimal Perera;Kasun Silva,BIRD,bird-handling;first-aid,ladder;climbing equipment;animal carrier;net,AVAILABLE,2
-T002,Reptile Response,Dilani Fernando;Ruwan Jayasuriya,REPTILE;OTHER,reptile-handling;general-handling;first-aid,snake tongs;animal carrier;gloves,AVAILABLE,2
-T003,Mammal Rescue Alpha,Amal Wickrama;Sithara Rao;Nuwan Dias,MAMMAL,mammal-handling;first-aid,animal carrier;net;gloves;catch pole,AVAILABLE,2
-T004,Rooftop Specialists,Chamari Silva;Pradeep Kumar,BIRD;MAMMAL,bird-handling;mammal-handling;first-aid,ladder;climbing equipment;harness;animal carrier,AVAILABLE,1
-T005,General Wildlife Team,Lakmal Bandara;Ishara Perera,BIRD;REPTILE;MAMMAL;OTHER,bird-handling;reptile-handling;mammal-handling;general-handling;first-aid,animal carrier;gloves;net,UNAVAILABLE,3
-T006,Urban Bird Rescue,Sahan Perera;Thilini Silva,BIRD,bird-handling;first-aid,animal carrier;bird net;ladder;gloves,AVAILABLE,2
-T007,Snake Rescue Unit,Kavindu Fernando;Amaya Perera,REPTILE,reptile-handling;general-handling;first-aid,snake tongs;gloves;animal carrier,AVAILABLE,2
-T008,Small Mammal Rescue,Isuru Jayasinghe;Nadeesha Silva,MAMMAL,mammal-handling;first-aid,animal carrier;catch pole;gloves;net,AVAILABLE,3
-T009,Wildlife Emergency Squad,Tharindu Perera;Hashini Fernando,BIRD;MAMMAL,bird-handling;mammal-handling;first-aid,animal carrier;net;first-aid kit;gloves,AVAILABLE,2
-T010,General Wildlife Support,Malith Silva;Sachini Perera,BIRD;REPTILE;MAMMAL;OTHER,bird-handling;reptile-handling;mammal-handling;general-handling;first-aid,animal carrier;gloves;net,AVAILABLE,2
-T011,High Rise Animal Rescue,Dinuka Fernando;Piumi Jayawardena,BIRD;MAMMAL,bird-handling;mammal-handling;first-aid,ladder;harness;climbing equipment;animal carrier,AVAILABLE,1
-T012,Reptile Emergency Response,Ravindu Silva;Anuki Perera,REPTILE,reptile-handling;general-handling;first-aid,snake tongs;gloves;animal carrier,AVAILABLE,2
-T013,Multi Species Rescue,Pasindu Fernando;Imesha Silva,BIRD;MAMMAL;REPTILE,bird-handling;mammal-handling;reptile-handling;first-aid,animal carrier;gloves;net;catch pole,AVAILABLE,3
-T014,Coastal Wildlife Rescue,Shehan Perera;Minoli Fernando,BIRD;MAMMAL,bird-handling;mammal-handling;first-aid,bird net;animal carrier;gloves;net,AVAILABLE,2
-T015,Forest Animal Response,Akila Jayawardena;Navodi Silva,MAMMAL;REPTILE,mammal-handling;reptile-handling;general-handling;first-aid,catch pole;snake tongs;gloves;animal carrier,UNAVAILABLE,2
-T016,Emergency Bird Recovery,Chamara Perera;Tharushi Silva,BIRD,bird-handling;first-aid,bird net;animal carrier;ladder;first-aid kit,AVAILABLE,2
-T017,Urban Reptile Specialists,Nimal Fernando;Shalini Perera,REPTILE,reptile-handling;general-handling;first-aid,snake tongs;gloves;animal carrier,AVAILABLE,1
-T018,Large Mammal Rescue,Dilshan Silva;Amaya Fernando,MAMMAL,mammal-handling;first-aid;general-handling,animal carrier;catch pole;gloves;net,AVAILABLE,2
-T019,Community Wildlife Response,Sachini Fernando;Kasun Jayawardena,BIRD;MAMMAL;OTHER,bird-handling;mammal-handling;general-handling;first-aid,animal carrier;net;gloves;first-aid kit,AVAILABLE,3
-T020,Rapid Animal Recovery,Tharindu Silva;Piumi Fernando,BIRD;MAMMAL;REPTILE;OTHER,bird-handling;mammal-handling;reptile-handling;general-handling;first-aid,animal carrier;bird net;catch pole;gloves,AVAILABLE,2
+T001,Aerial Avian Unit,Nimal Perera;Kasun Silva,BIRD,bird-handling;first-aid,animal carrier;climbing equipment;ladder;net,ASSIGNED,2
+T002,Reptile Response,Dilani Fernando;Ruwan Jayasuriya,REPTILE;OTHER,first-aid;general-handling;reptile-handling,animal carrier;gloves;snake tongs,AVAILABLE,2
+T003,Mammal Rescue Alpha,Amal Wickrama;Sithara Rao;Nuwan Dias,MAMMAL,first-aid;mammal-handling,animal carrier;catch pole;gloves;net,ASSIGNED,2
+T004,Rooftop Specialists,Chamari Silva;Pradeep Kumar,BIRD;MAMMAL,bird-handling;first-aid;mammal-handling,animal carrier;climbing equipment;harness;ladder,AVAILABLE,1
+T005,General Wildlife Team,Lakmal Bandara;Ishara Perera,BIRD;REPTILE;MAMMAL;OTHER,bird-handling;first-aid;general-handling;mammal-handling;reptile-handling,animal carrier;gloves;net,UNAVAILABLE,3
+T006,Urban Bird Rescue,Sahan Perera;Thilini Silva,BIRD,bird-handling;first-aid,animal carrier;bird net;gloves;ladder,AVAILABLE,2
+T007,Snake Rescue Unit,Kavindu Fernando;Amaya Perera,REPTILE,first-aid;general-handling;reptile-handling,animal carrier;gloves;snake tongs,AVAILABLE,2
+T008,Small Mammal Rescue,Isuru Jayasinghe;Nadeesha Silva,MAMMAL,first-aid;mammal-handling,animal carrier;catch pole;gloves;net,AVAILABLE,3
+T009,Wildlife Emergency Squad,Tharindu Perera;Hashini Fernando,BIRD;MAMMAL,bird-handling;first-aid;mammal-handling,animal carrier;first-aid kit;gloves;net,AVAILABLE,2
+T010,General Wildlife Support,Malith Silva;Sachini Perera,BIRD;REPTILE;MAMMAL;OTHER,bird-handling;first-aid;general-handling;mammal-handling;reptile-handling,animal carrier;gloves;net,AVAILABLE,2
+T011,High Rise Animal Rescue,Dinuka Fernando;Piumi Jayawardena,BIRD;MAMMAL,bird-handling;first-aid;mammal-handling,animal carrier;climbing equipment;harness;ladder,AVAILABLE,1
+T012,Reptile Emergency Response,Ravindu Silva;Anuki Perera,REPTILE,first-aid;general-handling;reptile-handling,animal carrier;gloves;snake tongs,AVAILABLE,2
+T013,Multi Species Rescue,Pasindu Fernando;Imesha Silva,BIRD;REPTILE;MAMMAL,bird-handling;first-aid;mammal-handling;reptile-handling,animal carrier;catch pole;gloves;net,AVAILABLE,3
+T014,Coastal Wildlife Rescue,Shehan Perera;Minoli Fernando,BIRD;MAMMAL,bird-handling;first-aid;mammal-handling,animal carrier;bird net;gloves;net,AVAILABLE,2
+T015,Forest Animal Response,Akila Jayawardena;Navodi Silva,REPTILE;MAMMAL,first-aid;general-handling;mammal-handling;reptile-handling,animal carrier;catch pole;gloves;snake tongs,UNAVAILABLE,2
+T016,Emergency Bird Recovery,Chamara Perera;Tharushi Silva,BIRD,bird-handling;first-aid,animal carrier;bird net;first-aid kit;ladder,AVAILABLE,2
+T017,Urban Reptile Specialists,Nimal Fernando;Shalini Perera,REPTILE,first-aid;general-handling;reptile-handling,animal carrier;gloves;snake tongs,AVAILABLE,1
+T018,Large Mammal Rescue,Dilshan Silva;Amaya Fernando,MAMMAL,first-aid;general-handling;mammal-handling,animal carrier;catch pole;gloves;net,AVAILABLE,2
+T019,Community Wildlife Response,Sachini Fernando;Kasun Jayawardena,BIRD;MAMMAL;OTHER,bird-handling;first-aid;general-handling;mammal-handling,animal carrier;first-aid kit;gloves;net,AVAILABLE,3
+T020,Rapid Animal Recovery,Tharindu Silva;Piumi Fernando,BIRD;REPTILE;MAMMAL;OTHER,bird-handling;first-aid;general-handling;mammal-handling;reptile-handling,animal carrier;bird net;catch pole;gloves,AVAILABLE,2
+T021,Reptail Catch,Sarini;Dahamli;sofia,REPTILE,first-aid,,UNAVAILABLE,5

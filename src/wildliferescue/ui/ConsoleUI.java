@@ -35,7 +35,6 @@ import wildliferescue.enums.TeamStatus;
 import wildliferescue.service.IncidentManager;
 import wildliferescue.service.CoordinatorRegistry;
 import wildliferescue.service.StaffRegistry;
-import wildliferescue.util.PasswordHasher;
 import wildliferescue.util.TextTable;
 import wildliferescue.service.ReportGenerator;
 import wildliferescue.service.TeamMatch;
@@ -124,7 +123,7 @@ public class ConsoleUI {
                 }
                 default: {
                     if (manager.getTeams().isEmpty()) { out.println("  ! No rescue teams are registered yet."); break; }
-                    for (RescueTeam t : manager.getTeams()) out.println("  " + t);
+                    printTeamTable(manager.getTeams());
                     try {
                         return manager.getTeam(askNonEmpty("Your team ID: "));
                     } catch (NotFoundException e) {
@@ -189,7 +188,7 @@ public class ConsoleUI {
         }
     }
 
-    /** Asks for a new password twice (rules checked immediately) and returns its salted hash. */
+    /** Asks for a new password twice (rules checked immediately) and returns it. */
     private String askNewPassword() {
         while (true) {
             String password = readSecret("Create a password (6-64 characters, at least one letter and one digit): ");
@@ -199,7 +198,7 @@ public class ConsoleUI {
                 out.println("  ! " + e.getMessage());
                 continue;
             }
-            if (password.equals(readSecret("Confirm password: "))) return PasswordHasher.hash(password);
+            if (password.equals(readSecret("Confirm password: "))) return password;
             out.println("  ! The passwords do not match. Try again.");
         }
     }
@@ -255,10 +254,10 @@ public class ConsoleUI {
         String name = askValid("Your name (letters and spaces): ", IncidentValidator::validateName);
         String email = askValid("Email address (must contain @): ", IncidentValidator::validateEmail);
         String phone = askValid("Contact number (10 digits): ", IncidentValidator::validatePhone);
-        String passwordHash = askNewPassword();
+        String password = askNewPassword();
         RescueCoordinator created;
         try {
-            created = coordinators.registerNew(name, email, phone, passwordHash);
+            created = coordinators.registerNew(name, email, phone, password);
         } catch (WildlifeRescueException e) {
             out.println("  ! " + e.getMessage());
             return null;
@@ -324,16 +323,13 @@ public class ConsoleUI {
     }
 
     /**
-     * Who is the reporter? Logged-in coordinators and staff members are already known, so they are not asked for
-     * their own details again; they are only asked if the report is on behalf of someone else (e.g. a caller).
+     * Who is the reporter? Logged-in coordinators and staff members are already known, so their own details
+     * are used and they are not asked again.
      */
     private Reporter reporterForReport() {
         if (actor instanceof Reporter) return askReporterDetails("Your");
         if (actor instanceof RescueCoordinator || actor instanceof StaffMember) {
             out.println("  Reporting as " + actor.getRole() + " " + actor.getName() + " (" + ((Staff) actor).getId() + ").");
-            if (askYesNo("Is this report on behalf of someone else, e.g. a caller? (yes/no): ")) {
-                return askReporterDetails("Caller's");
-            }
             if (actor instanceof RescueCoordinator) {
                 RescueCoordinator c = (RescueCoordinator) actor;
                 return new Reporter(c.getName(), c.getPhone(), c.getEmail());
@@ -485,17 +481,16 @@ public class ConsoleUI {
             out.println("  No suitable team is available -> status: " + incident.getStatus());
         } else {
             out.println("  Suitable teams for " + incident.getIncidentId() + " (best match first):");
-            List<String> headers = Arrays.asList("RANK", "TEAM ID", "TEAM NAME", "WORKLOAD", "MATCH", "EQUIPMENT");
+            List<String> headers = Arrays.asList("RANK", "TEAM ID", "TEAM NAME", "LOAD (now/max)", "MATCH SCORE", "EQUIPMENT");
             List<List<String>> rows = new ArrayList<>();
             int rank = 1;
             for (TeamMatch m : matches) {
                 RescueTeam t = m.getTeam();
                 rows.add(Arrays.asList(String.valueOf(rank++), t.getId(), t.getName(),
                         t.getCurrentLoad() + "/" + t.getMaxSimultaneousIncidents(), String.valueOf(m.getScore()),
-                        t.getEquipment().isEmpty() ? "-" : Equipment.join(t.getEquipment(), ", ")));
+                        t.getEquipment().isEmpty() ? "-" : Equipment.join(t.getEquipment(), "\n")));
             }
             for (String line : TextTable.render(headers, rows).split("\n")) out.println("  " + line);
-            out.println("  WORKLOAD = incidents now / maximum.  MATCH = suitability score (higher is better).");
         }
         return matches;
     }
@@ -539,8 +534,6 @@ public class ConsoleUI {
         out.println();
         out.println(text);
         files.writeReport(text, reportFile);
-        out.println("  Report saved to: " + reportFile.toAbsolutePath());
-        out.println("  (If you cannot see it in your IDE, refresh the project folder.)");
     }
 
     private void runDemo() {
@@ -556,7 +549,6 @@ public class ConsoleUI {
     private void persist() {
         try {
             manager.saveData(files, teamsFile, incidentsFile);
-            out.println("  (Saved to " + teamsFile.getFileName() + " and " + incidentsFile.getFileName() + ")");
         } catch (DataFileException e) {
             out.println("  ! WARNING: data could not be saved: " + e.getMessage());
             LOG.severe("Save failed: " + e.getMessage());
@@ -593,6 +585,29 @@ public class ConsoleUI {
             } catch (NumberFormatException ignored) { /* fall through to message */ }
             out.println("  ! Please enter a whole number between " + min + " and " + max + ".");
         }
+    }
+
+    /** Shows teams as an easy-to-read table. */
+    private void printTeamTable(java.util.Collection<RescueTeam> teams) {
+        out.println("  Rescue teams:");
+        List<String> headers = Arrays.asList("TEAM ID", "TEAM NAME", "STATUS", "LOAD (now/max)", "ANIMALS", "SKILLS", "EQUIPMENT");
+        List<List<String>> rows = new ArrayList<>();
+        for (RescueTeam t : teams) {
+            rows.add(Arrays.asList(t.getId(), t.getName(), t.getStatus().toString(),
+                    t.getCurrentLoad() + "/" + t.getMaxSimultaneousIncidents(),
+                    joinLower(t.getAnimalCategories()), String.join("\n", t.getSkills()),
+                    t.getEquipment().isEmpty() ? "-" : Equipment.join(t.getEquipment(), "\n")));
+        }
+        for (String line : TextTable.render(headers, rows).split("\n")) out.println("  " + line);
+    }
+
+    private static String joinLower(java.util.Collection<?> items) {
+        StringBuilder sb = new StringBuilder();
+        for (Object o : items) {
+            if (sb.length() > 0) sb.append('\n');
+            sb.append(o.toString().toLowerCase(java.util.Locale.ROOT));
+        }
+        return sb.length() == 0 ? "-" : sb.toString();
     }
 
     private boolean askYesNo(String prompt) {
