@@ -368,3 +368,1033 @@ Dec 05, 2026 9:18:40 AM wildliferescue.io.FileManager saveIncidents
 INFO: Saved 35 incident(s) to data\incidents.csv
 Dec 05, 2026 9:18:54 AM wildliferescue.io.FileManager writeReport
 INFO: Report written to reports\rescue_report.txt
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: CRITICAL (score 90), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0001 marked Pending Assignment
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0001 marked Pending Assignment
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: LOW (score 20), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: LOW (score 16), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager assignTeam
+INFO: Incident INC-0001 assigned to team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager updateStatus
+INFO: Incident INC-0001 status ASSIGNED -> IN_PROGRESS
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager updateStatus
+INFO: Incident INC-0001 status IN_PROGRESS -> COMPLETED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0002 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager assignTeam
+INFO: Incident INC-0001 assigned to team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: CRITICAL (score 94), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager assignTeam
+INFO: Incident INC-0001 assigned to team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 3 team(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test8523299196564509462\teams.csv
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 1 incident(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test8523299196564509462\incidents.csv
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0002 marked Pending Assignment
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0002 reported: LOW (score 20), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 3: Invalid animal type 'DRAGON'. Valid types: bird, reptile, mammal, other.
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 4: incident BAD-2 has no location
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 5: priority CRITICAL does not match score 10
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 6: column animalCount must be a whole number (got 'xx')
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 7: invalid reportedAt 'yesterday' (expected yyyy-MM-ddTHH:mm:ss)
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 8: incident BAD-6 is ASSIGNED but has no assigned team
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 9: Duplicate incident ID OK-1
+Dec 07, 2026 3:36:23 PM wildliferescue.io.FileManager loadIncidents
+WARNING: Rejected CSV row - incidents.csv line 10: unterminated quote
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0002 marked Pending Assignment
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0002 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager assignTeam
+INFO: Incident INC-0001 assigned to team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager updateStatus
+INFO: Incident INC-0001 status ASSIGNED -> COMPLETED
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:23 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0004 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0002 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0006 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0003 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0011 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0009 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0003 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0010 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0015 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0013 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0008 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0010 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0017 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0008 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0007 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0019 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0007 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0005 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0021 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0022 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0005 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0023 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0022 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0020 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0025 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0020 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0018 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0027 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0018 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0016 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0029 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0016 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0014 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0031 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0014 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0012 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0033 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0012 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0034 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0035 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0034 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0032 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0037 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0032 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0030 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0039 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0030 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0028 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0041 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0028 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0026 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0043 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0026 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0024 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0045 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0024 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0046 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0047 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0046 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0044 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0049 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0044 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0042 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0051 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0042 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0040 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0053 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0040 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0038 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0055 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0038 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0036 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0057 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0036 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0059 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0058 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0061 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0058 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0056 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0063 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0056 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0054 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0054 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0065 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0052 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0067 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0052 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0050 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0069 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0050 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0048 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0048 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0070 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0071 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0070 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0068 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0073 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0066 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0068 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0066 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0064 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0075 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0077 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0064 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0062 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0079 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0062 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0060 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0081 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0060 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0082 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0083 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0082 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0080 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0085 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0078 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0080 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0087 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0078 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0076 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0089 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0076 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0074 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0091 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0074 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0072 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0093 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0072 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0094 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0095 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0094 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0092 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0097 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0092 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0090 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0099 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0090 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0088 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0101 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0088 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0086 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0086 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0103 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0084 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0105 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0084 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0106 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0107 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0106 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0109 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0104 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0111 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0104 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0102 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0113 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0102 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0100 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0115 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0100 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0098 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0117 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0098 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0096 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0119 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0096 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0118 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0121 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0118 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0116 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0116 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0114 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0123 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0114 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0112 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0125 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0112 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0110 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0127 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0110 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0108 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0129 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0108 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0130 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0131 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0130 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0128 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0133 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0128 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0126 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0135 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0126 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0124 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0124 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0137 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0122 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0139 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0122 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0120 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0141 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0120 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0142 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0143 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0142 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0140 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0145 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0140 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0138 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0147 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0138 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0136 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0149 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0136 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0134 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0151 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0134 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0132 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0153 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0132 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0154 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0155 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0154 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0152 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0157 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0152 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0150 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0159 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0150 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0161 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0148 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0163 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0148 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0146 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0165 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0146 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0144 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0167 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0144 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0166 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0169 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0166 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0164 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0171 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0164 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0162 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0173 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0162 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0160 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0175 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0160 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0158 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0177 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0158 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0156 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0179 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0156 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0178 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0181 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0178 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0176 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0183 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0176 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0174 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0185 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0174 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0172 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0187 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0172 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0170 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0189 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0170 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0168 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0191 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0168 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0190 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0193 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0190 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0188 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0195 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0188 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0186 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0197 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0186 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0184 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0199 reported: CRITICAL (score 92), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0184 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0182 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0182 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0180 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0180 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0200 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0200 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0198 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0198 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0196 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0196 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0194 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0194 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0192 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0192 reported: CRITICAL (score 90), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: HIGH (score 55), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0001 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0002 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0002 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0003 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0003 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0004 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0004 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0005 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0005 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0006 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0006 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0007 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0007 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0008 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0008 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0009 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0009 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0010 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0010 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0011 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0011 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0012 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0012 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0013 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0013 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0014 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0014 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0015 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0015 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0016 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0016 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0017 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0017 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0018 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0018 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0019 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0019 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0020 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0020 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0021 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0021 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0022 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0022 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0023 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0023 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0024 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0024 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0025 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0025 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0026 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0026 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0027 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0027 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0028 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0028 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0029 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0029 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0030 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0030 reported: MEDIUM (score 38), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0002 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0003 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0004 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0005 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0006 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0007 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0008 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0009 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0010 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0011 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0012 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0013 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0014 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0015 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0016 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0017 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0018 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0019 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0020 reported: LOW (score 20), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager assignTeam
+INFO: Incident INC-0001 assigned to team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: MEDIUM (score 40), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0002 reported: HIGH (score 55), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager saveCoordinators
+INFO: Saved 1 coordinator(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test17054546823609196958\coordinators.csv
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - c.csv line 3: Invalid coordinator ID 'BAD1'. Use the format RCXXX, e.g. RC001.
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - c.csv line 4: Email must be a valid address containing '@' (e.g. name@example.com).
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - c.csv line 5: duplicate coordinator ID RC001
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T9
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 1 team(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test15735423417055003537\teams.csv
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 0 incident(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test15735423417055003537\incidents.csv
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager markPendingAssignment
+INFO: Incident INC-0001 marked Pending Assignment
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: MEDIUM (score 36), status PENDING_ASSIGNMENT
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 1 team(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test15735423417055003537\teams.csv
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 1 incident(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test15735423417055003537\incidents.csv
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T9
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T2
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T3
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0001 reported: CRITICAL (score 90), status REPORTED
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager assignTeam
+INFO: Incident INC-0001 assigned to team T1
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager updateStatus
+INFO: Incident INC-0001 status ASSIGNED -> IN_PROGRESS
+Dec 07, 2026 3:36:24 PM wildliferescue.service.IncidentManager updateStatus
+INFO: Incident INC-0001 status IN_PROGRESS -> COMPLETED
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager saveCoordinators
+INFO: Saved 1 coordinator(s) to C:\Users\USER\AppData\Local\Temp\wildlife-test12982566124462849300\c.csv
+Dec 07, 2026 3:36:24 PM wildliferescue.io.FileManager loadCoordinators
+WARNING: Rejected CSV row - bad.csv line 2: invalid password for RC001 (Password must be 6 to 64 characters long.)
+Dec 11, 2026 7:25:41 AM wildliferescue.Main main
+INFO: Application started, data folder: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T006
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T007
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T008
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T009
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T010
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T011
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T012
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T013
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T014
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T015
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T016
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T017
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T018
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T019
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T020
+Dec 11, 2026 7:25:41 AM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T021
+Dec 11, 2026 7:27:55 AM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0041 reported: HIGH (score 54), status REPORTED
+Dec 11, 2026 7:27:55 AM wildliferescue.io.FileManager saveTeams
+INFO: Saved 21 team(s) to data\teams.csv
+Dec 11, 2026 7:27:55 AM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 36 incident(s) to data\incidents.csv

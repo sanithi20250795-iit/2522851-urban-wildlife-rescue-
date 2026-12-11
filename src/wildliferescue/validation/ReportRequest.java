@@ -1,7 +1,9 @@
+
 package wildliferescue.validation;
 
-/** Raw (unvalidated) incident report data, exactly as entered by a user or read from a source. */
+// Stores incident report details before validation.
 public class ReportRequest {
+
     private final String animalType;
     private final String condition;
     private final String location;
@@ -12,6 +14,7 @@ public class ReportRequest {
     private final String reporterPhone;
     private final String reporterEmail;
 
+    // Receives and stores the report information.
     public ReportRequest(String animalType, String condition, String location, String count,
                          String immediateDanger, String specialRequirements,
                          String reporterName, String reporterPhone, String reporterEmail) {
@@ -26,6 +29,7 @@ public class ReportRequest {
         this.reporterEmail = reporterEmail;
     }
 
+    // Returns the stored report details.
     public String getAnimalType() { return animalType; }
     public String getCondition() { return condition; }
     public String getLocation() { return location; }
