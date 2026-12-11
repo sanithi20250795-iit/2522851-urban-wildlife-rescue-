@@ -39,6 +39,17 @@ public final class TeamValidator {
         return result;
     }
 
+    // Same as parseEquipment, but at least one item of equipment must be entered (used when registering a team).
+    public static java.util.Set<wildliferescue.model.Equipment> parseRequiredEquipment(String text, ErrorType type) throws ValidationException {
+        java.util.Set<wildliferescue.model.Equipment> result = parseEquipment(text, type);
+
+        if (result.isEmpty()) {
+            throw new ValidationException(type, "Equipment is required. Enter at least one item, for example: ladder, animal carrier.");
+        }
+
+        return result;
+    }
+
     public static String validateId(String id) throws ValidationException {
         if (id == null || id.trim().isEmpty()) {
             throw new ValidationException(ErrorType.INVALID_TEAM, "Please enter a team ID.");

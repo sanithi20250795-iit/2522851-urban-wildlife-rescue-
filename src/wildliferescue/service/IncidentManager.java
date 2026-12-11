@@ -52,6 +52,7 @@ public class IncidentManager {
 
     private final Map<String, RescueIncident> incidents = new ConcurrentHashMap<>();
     private final Map<String, RescueTeam> teams = new ConcurrentHashMap<>();
+    private static final Pattern TEAM_NUMBER = Pattern.compile("^T(\\d+)$");
     private final AtomicInteger sequence = new AtomicInteger();
     private final Object workflowLock = new Object();
     private final PriorityCalculator priorityCalculator;
@@ -83,6 +84,29 @@ public class IncidentManager {
     }
 
     public boolean hasTeam(String id) { return teams.containsKey(key(id)); }
+
+    /** Generates the next free team ID (T001, T002, ...) from the highest number already in use. */
+    public synchronized String nextTeamId() {
+        int highest = 0;
+
+        for (String id : teams.keySet()) {
+            Matcher m = TEAM_NUMBER.matcher(id);
+
+            if (m.matches()) {
+                try {
+                    highest = Math.max(highest, Integer.parseInt(m.group(1)));
+                } catch (NumberFormatException ignored) { /* number too large to matter */ }
+            }
+        }
+
+        String id;
+
+        do {
+            id = String.format("T%03d", ++highest);
+        } while (teams.containsKey(key(id)));
+
+        return id;
+    }
 
     public List<RescueTeam> getTeams() {
         List<RescueTeam> list = new ArrayList<>(teams.values());

@@ -500,15 +500,9 @@ public class ConsoleUI {
     private void registerTeam() throws WildlifeRescueException {
         out.println("\n..... Register a Rescue Team ......");
 
-        String id = askValid("Team ID (letters, digits, - or _, e.g. T005): ", s -> {
-            String valid = TeamValidator.validateId(s);
+        String id = manager.nextTeamId();
 
-            if (manager.hasTeam(valid)) {
-                throw new ValidationException(ErrorType.INVALID_TEAM, "Team ID " + valid + " already exists. Please enter another ID.");
-            }
-
-            return valid;
-        });
+        out.println("  Team ID (generated automatically): " + id);
 
         String name = askValid("Team name (letters and spaces): ", TeamValidator::validateName);
 
@@ -556,9 +550,9 @@ public class ConsoleUI {
 
         Set<Equipment> equipment = new TreeSet<>();
 
-        askValid("Equipment, comma separated (e.g. ladder, animal carrier) or press Enter for none: ", s -> {
+        askValid("Equipment, comma separated (e.g. ladder, animal carrier) - required: ", s -> {
             equipment.clear();
-            equipment.addAll(TeamValidator.parseEquipment(s, ErrorType.INVALID_TEAM));
+            equipment.addAll(TeamValidator.parseRequiredEquipment(s, ErrorType.INVALID_TEAM));
             return s;
         });
 

@@ -11,10 +11,9 @@ import wildliferescue.model.RescueIncident;
 import wildliferescue.model.RescueTeam;
 import wildliferescue.enums.TeamStatus;
 
-/** "Search available teams" use case: filters and ranks teams for an incident. */
 public class TeamMatcher {
 
-    /** A team is suitable if available, compatible with the animal, skilled and equipped. */
+    // Checks whether a team meets all incident requirements.
     public boolean isSuitable(RescueIncident incident, RescueTeam team) {
         return team.isAvailable()
                 && team.canHandle(incident.getAnimal().getType())
@@ -22,12 +21,16 @@ public class TeamMatcher {
                 && team.hasEquipment(incident.getRequiredEquipment());
     }
 
-    /** Suitable teams, best first. Less loaded and more specialised teams score higher. */
+    // Returns suitable teams in ranking order.
     public List<TeamMatch> findSuitableTeams(RescueIncident incident, Collection<RescueTeam> teams) {
         List<TeamMatch> matches = new ArrayList<>();
+
         for (RescueTeam team : teams) {
-            if (isSuitable(incident, team)) matches.add(new TeamMatch(team, score(team)));
+            if (isSuitable(incident, team)) {
+                matches.add(new TeamMatch(team, score(team)));
+            }
         }
+
         Collections.sort(matches);
         return matches;
     }
@@ -35,30 +38,54 @@ public class TeamMatcher {
     private int score(RescueTeam team) {
         int freeSlots = team.getMaxSimultaneousIncidents() - team.getCurrentLoad();
         int specialisation = 5 - team.getAnimalCategories().size();
+
         return 50 + freeSlots * 10 + specialisation * 5;
     }
 
-    /** Throws the specific exception explaining why the team cannot take the incident. */
+    // Checks assignment requirements and explains why an assignment cannot proceed.
     public void ensureAssignable(RescueIncident incident, RescueTeam team)
             throws AssignmentException {
+
         if (team.getStatus() == TeamStatus.UNAVAILABLE) {
-            throw new AssignmentException(ErrorType.TEAM_UNAVAILABLE, "Team " + team.getId() + " is marked Unavailable.");
+            throw new AssignmentException(
+                    ErrorType.TEAM_UNAVAILABLE,
+                    "Team " + team.getId() + " is currently unavailable."
+            );
         }
+
         if (team.getCurrentLoad() >= team.getMaxSimultaneousIncidents()) {
-            throw new AssignmentException(ErrorType.TEAM_UNAVAILABLE, "Team " + team.getId() + " has reached its maximum workload ("
-                    + team.getMaxSimultaneousIncidents() + ").");
+            throw new AssignmentException(
+                    ErrorType.TEAM_UNAVAILABLE,
+                    "Team " + team.getId() + " has reached its maximum workload ("
+                            + team.getMaxSimultaneousIncidents() + ")."
+            );
         }
+
         if (!team.canHandle(incident.getAnimal().getType())) {
-            throw new AssignmentException(ErrorType.TEAM_INCOMPATIBLE, "Team " + team.getId() + " does not handle "
-                    + incident.getAnimal().getType() + " incidents.");
+            throw new AssignmentException(
+                    ErrorType.TEAM_INCOMPATIBLE,
+                    "Team " + team.getId() + " cannot handle "
+                            + incident.getAnimal().getType() + " incidents."
+            );
         }
+
         if (!team.hasSkills(incident.getRequiredSkills())) {
-            throw new AssignmentException(ErrorType.TEAM_INCOMPATIBLE, "Team " + team.getId() + " lacks required skills " + incident.getRequiredSkills() + ".");
+            throw new AssignmentException(
+                    ErrorType.TEAM_INCOMPATIBLE,
+                    "Team " + team.getId() + " does not have the required skills: "
+                            + incident.getRequiredSkills() + "."
+            );
         }
+
         if (!team.hasEquipment(incident.getRequiredEquipment())) {
             List<Equipment> missing = new ArrayList<>(incident.getRequiredEquipment());
             missing.removeAll(team.getEquipment());
-            throw new AssignmentException(ErrorType.MISSING_EQUIPMENT, "Team " + team.getId() + " lacks required equipment: " + missing + ".");
+
+            throw new AssignmentException(
+                    ErrorType.MISSING_EQUIPMENT,
+                    "Team " + team.getId() + " is missing required equipment: "
+                            + missing + "."
+            );
         }
     }
 }

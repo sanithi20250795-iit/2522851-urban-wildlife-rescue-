@@ -20,3 +20,5 @@ T018,Large Mammal Rescue,Dilshan Silva;Amaya Fernando,MAMMAL,first-aid;general-h
 T019,Community Wildlife Response,Sachini Fernando;Kasun Jayawardena,BIRD;MAMMAL;OTHER,bird-handling;first-aid;general-handling;mammal-handling,animal carrier;first-aid kit;gloves;net,AVAILABLE,3
 T020,Rapid Animal Recovery,Tharindu Silva;Piumi Fernando,BIRD;REPTILE;MAMMAL;OTHER,bird-handling;first-aid;general-handling;mammal-handling;reptile-handling,animal carrier;bird net;catch pole;gloves,AVAILABLE,2
 T021,Reptail Catch,Sarini;Dahamli;sofia,REPTILE,first-aid,,UNAVAILABLE,5
+T022,Bird Safe,samantha;amantha;sunimal,BIRD,bird-handling,ladder,AVAILABLE,5
+T023,Animal Resque,namal;rajapaksha;udemi,OTHER,first-aid,knife;vehicle,AVAILABLE,8

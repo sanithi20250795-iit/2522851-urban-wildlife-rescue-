@@ -102,6 +102,22 @@ public class TestRunner {
             thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> m.registerTeam(team("t1", TeamStatus.AVAILABLE, 1, AnimalType.BIRD)));
         });
 
+        test("Team registration: IDs are generated automatically; equipment is required", () -> {
+            IncidentManager m = new IncidentManager();
+            eq("T001", m.nextTeamId());
+            m.registerTeam(team("T001", TeamStatus.AVAILABLE, 1, AnimalType.BIRD));
+            eq("T002", m.nextTeamId());
+            m.registerTeam(team("T007", TeamStatus.AVAILABLE, 1, AnimalType.BIRD));
+            m.registerTeam(team("OWL-1", TeamStatus.AVAILABLE, 1, AnimalType.BIRD));
+            eq("T008", m.nextTeamId());            // continues after the highest T number, ignores other formats
+            m.registerTeam(team(m.nextTeamId(), TeamStatus.AVAILABLE, 1, AnimalType.BIRD));
+            eq("T009", m.nextTeamId());
+            eq(1, wildliferescue.validation.TeamValidator.parseRequiredEquipment("ladder", ErrorType.INVALID_TEAM).size());
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> wildliferescue.validation.TeamValidator.parseRequiredEquipment("", ErrorType.INVALID_TEAM));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> wildliferescue.validation.TeamValidator.parseRequiredEquipment("   ", ErrorType.INVALID_TEAM));
+            thrown(ValidationException.class, ErrorType.INVALID_TEAM, () -> wildliferescue.validation.TeamValidator.parseRequiredEquipment("ladder; net", ErrorType.INVALID_TEAM));
+        });
+
         test("Exception: duplicate incident IDs", () -> {
             IncidentManager m = new IncidentManager();
             m.addIncident(incident("DUP-1", new Bird(1), Condition.INJURED, "Road", false));

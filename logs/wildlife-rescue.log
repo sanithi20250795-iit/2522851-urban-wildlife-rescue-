@@ -1398,3 +1398,223 @@ Dec 11, 2026 7:27:55 AM wildliferescue.io.FileManager saveTeams
 INFO: Saved 21 team(s) to data\teams.csv
 Dec 11, 2026 7:27:55 AM wildliferescue.io.FileManager saveIncidents
 INFO: Saved 36 incident(s) to data\incidents.csv
+Dec 11, 2026 12:34:14 PM wildliferescue.Main main
+INFO: Wildlife Rescue application started. Data location: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T006
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T007
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T008
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T009
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T010
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T011
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T012
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T013
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T014
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T015
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T016
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T017
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T018
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T019
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T020
+Dec 11, 2026 12:34:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T021
+Dec 11, 2026 12:47:24 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0042 reported: MEDIUM (score 41), status REPORTED
+Dec 11, 2026 12:47:24 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 21 team(s) to data\teams.csv
+Dec 11, 2026 12:47:24 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 37 incident(s) to data\incidents.csv
+Dec 11, 2026 12:48:18 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Reporter action failed: Incident I not found.
+Dec 11, 2026 12:50:11 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Reporter action failed: Incident qwee not found.
+Dec 11, 2026 1:15:29 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0043 reported: CRITICAL (score 86), status REPORTED
+Dec 11, 2026 1:15:29 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 21 team(s) to data\teams.csv
+Dec 11, 2026 1:15:29 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 38 incident(s) to data\incidents.csv
+Dec 11, 2026 1:17:20 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Incident wer not found.
+Dec 11, 2026 1:19:28 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Incident qwe not found.
+Dec 11, 2026 1:19:54 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Team qwert not found.
+Dec 11, 2026 1:20:12 PM wildliferescue.service.IncidentManager assignTeam
+INFO: Incident INC-0033 assigned to team T010
+Dec 11, 2026 1:20:12 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 21 team(s) to data\teams.csv
+Dec 11, 2026 1:20:12 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 38 incident(s) to data\incidents.csv
+Dec 11, 2026 1:20:27 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Incident werty not found.
+Dec 11, 2026 1:21:26 PM wildliferescue.service.IncidentManager updateStatus
+INFO: Incident INC-0038 status REPORTED -> PENDING_ASSIGNMENT
+Dec 11, 2026 1:21:26 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 21 team(s) to data\teams.csv
+Dec 11, 2026 1:21:26 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 38 incident(s) to data\incidents.csv
+Dec 11, 2026 1:25:24 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T022
+Dec 11, 2026 1:25:24 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 22 team(s) to data\teams.csv
+Dec 11, 2026 1:25:24 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 38 incident(s) to data\incidents.csv
+Dec 11, 2026 1:25:37 PM wildliferescue.io.FileManager writeReport
+INFO: Report written to reports\rescue_report.txt
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0046 reported: MEDIUM (score 39), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0044 reported: MEDIUM (score 41), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0047 reported: LOW (score 16), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0045 reported: CRITICAL (score 92), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0048 reported: CRITICAL (score 92), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0049 reported: MEDIUM (score 43), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0050 reported: CRITICAL (score 74), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0051 reported: MEDIUM (score 35), status REPORTED
+Dec 11, 2026 1:28:37 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 22 team(s) to data\teams.csv
+Dec 11, 2026 1:28:37 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 46 incident(s) to data\incidents.csv
+Dec 11, 2026 1:32:17 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0052 reported: CRITICAL (score 89), status REPORTED
+Dec 11, 2026 1:32:17 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 22 team(s) to data\teams.csv
+Dec 11, 2026 1:32:17 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 47 incident(s) to data\incidents.csv
+Dec 11, 2026 1:39:51 PM wildliferescue.ui.ConsoleUI staffLogin
+INFO: Registered new staff member ST021
+Dec 11, 2026 1:41:09 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0053 reported: LOW (score 25), status REPORTED
+Dec 11, 2026 1:41:09 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 22 team(s) to data\teams.csv
+Dec 11, 2026 1:41:09 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 48 incident(s) to data\incidents.csv
+Dec 11, 2026 3:09:47 PM wildliferescue.Main main
+INFO: Wildlife Rescue application started. Data location: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T006
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T007
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T008
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T009
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T010
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T011
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T012
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T013
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T014
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T015
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T016
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T017
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T018
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T019
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T020
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T021
+Dec 11, 2026 3:09:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T022
+Dec 11, 2026 3:10:14 PM wildliferescue.Main main
+INFO: Wildlife Rescue application started. Data location: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T001
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T002
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T003
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T004
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T005
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T006
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T007
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T008
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T009
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T010
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T011
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T012
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T013
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T014
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T015
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T016
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T017
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T018
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T019
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T020
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T021
+Dec 11, 2026 3:10:15 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T022
+Dec 11, 2026 3:12:45 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Registered team T023
+Dec 11, 2026 3:12:45 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 23 team(s) to data\teams.csv
+Dec 11, 2026 3:12:45 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 48 incident(s) to data\incidents.csv
