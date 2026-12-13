@@ -1,16 +1,30 @@
+
 package wildliferescue.io;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Result of loading a CSV file: valid items plus a message for every rejected row. */
+// Stores successfully loaded items and rejected-row messages.
 public class LoadResult<T> {
+
     private final List<T> items = new ArrayList<>();
     private final List<String> errors = new ArrayList<>();
 
-    void addItem(T item) { items.add(item); }
-    void addError(String error) { errors.add(error); }
+    // Adds a successfully loaded item.
+    void addItem(T item) {
+        items.add(item);
+    }
 
-    public List<T> getItems() { return items; }
-    public List<String> getErrors() { return errors; }
+    // Records an error for a rejected row.
+    void addError(String error) {
+        errors.add(error);
+    }
+
+    public List<T> getItems() {
+        return items;
+    }
+
+    public List<String> getErrors() {
+        return errors;
+    }
 }

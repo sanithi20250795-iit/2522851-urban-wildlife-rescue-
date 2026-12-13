@@ -4,10 +4,10 @@ import java.util.Locale;
 import wildliferescue.exception.ErrorType;
 import wildliferescue.exception.ValidationException;
 
-/** Current status of a rescue team. */
 public enum TeamStatus {
     AVAILABLE, ASSIGNED, UNAVAILABLE;
 
+    // Converts user input into a team status.
     public static TeamStatus fromString(String text) throws ValidationException {
         if (text == null || text.trim().isEmpty()) throw new ValidationException(ErrorType.INVALID_TEAM, "Team status is required.");
         try {

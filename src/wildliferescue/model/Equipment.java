@@ -4,7 +4,6 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.TreeSet;
 
-/** A piece of rescue equipment (e.g. "ladder", "animal carrier"). Names are case-insensitive. */
 public final class Equipment implements Comparable<Equipment> {
     private final String name;
 
@@ -17,7 +16,7 @@ public final class Equipment implements Comparable<Equipment> {
 
     public String getName() { return name; }
 
-    /** Splits a list separated by ';' or ',' into a sorted set of Equipment. Blank text gives an empty set. */
+    // Parses equipment names into a sorted set.
     public static Set<Equipment> parseList(String text) {
         Set<Equipment> result = new TreeSet<>();
         if (text == null) return result;
@@ -27,7 +26,6 @@ public final class Equipment implements Comparable<Equipment> {
         return result;
     }
 
-    /** Joins equipment names with the given delimiter. */
     public static String join(Set<Equipment> items, String delimiter) {
         StringBuilder sb = new StringBuilder();
         for (Equipment e : items) {

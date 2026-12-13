@@ -4,10 +4,10 @@ import java.util.Locale;
 import wildliferescue.exception.ErrorType;
 import wildliferescue.exception.ValidationException;
 
-/** Condition of the reported animal(s); each carries a weight used in the priority score. */
 public enum Condition {
     INJURED(30), TRAPPED(25), ABANDONED(15), DISPLACED(10);
 
+    // Contribution to the incident priority score.
     private final int weight;
     Condition(int weight) { this.weight = weight; }
     public int getWeight() { return weight; }

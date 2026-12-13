@@ -21,7 +21,7 @@ INC-0024,BIRD,DISPLACED,"Near residential buildings, Dehiwala",15,no,animal carr
 INC-0025,OTHER,ABANDONED,near the bolgoda lake,6,no,,Disura Dissanayake,0719412345,disura@gmail.com,2026-12-04T09:36:34,32,MEDIUM,REPORTED,
 INC-0026,REPTILE,DISPLACED,one lake road,5,no,,Dinith Nimantha,0710987654,dinith@gmail.com,2026-12-04T10:06:26,39,MEDIUM,PENDING_ASSIGNMENT,
 INC-0027,MAMMAL,INJURED,Colombo,45,yes,,ansali,0718888888,ansali@gmail.com,2026-12-04T11:38:51,91,CRITICAL,REPORTED,
-INC-0028,REPTILE,DISPLACED,pilapitiya,8,yes,,Emma Senior,0987654321,emma@gmail.com,2026-12-04T11:45:08,65,HIGH,ASSIGNED,T002
+INC-0028,REPTILE,DISPLACED,pilapitiya,8,yes,,Emma Senior,0987654321,emma@gmail.com,2026-12-04T11:45:08,65,HIGH,COMPLETED,T002
 INC-0029,OTHER,DISPLACED,Colombo,4,yes,,Sanithi Ansali,0719412570,sanithi@gmail.com,2026-12-05T07:25:03,58,HIGH,REPORTED,
 INC-0030,REPTILE,DISPLACED,well road,4,no,,Disura Seniya,0112905522,seniya@gmail.com,2026-12-05T07:49:13,37,MEDIUM,ASSIGNED,T007
 INC-0031,BIRD,INJURED,Rooftop of City Library,2,yes,ladder,Demo Alpha,0771234567,demo@example.com,2026-12-05T08:34:33,92,CRITICAL,REPORTED,
@@ -47,3 +47,22 @@ INC-0050,REPTILE,TRAPPED,"Warehouse Nine, Industrial Estate",1,yes,snake tongs,D
 INC-0051,MAMMAL,DISPLACED,Riverside Park,2,no,,Demo Hotel,0771234567,demo@example.com,2026-12-11T13:28:37,35,MEDIUM,REPORTED,
 INC-0052,BIRD,TRAPPED,near the highway,3,yes,,sunimal,0719090901,sunimal@gmail.com,2026-12-11T13:32:17,89,CRITICAL,REPORTED,
 INC-0053,OTHER,DISPLACED,lake near nuwara,5,no,,Gigi Perera,0987654322,gigi@gmail.com,2026-12-11T13:41:09,25,LOW,REPORTED,
+INC-0054,BIRD,TRAPPED,"temple road,Gampha",5,no,,Kamal Perera,0771234567,kamal@example.com,2026-12-13T17:57:22,58,HIGH,REPORTED,
+INC-0055,BIRD,INJURED,Rooftop of City Library,2,yes,ladder,Demo Alpha,0771234567,demo@example.com,2026-12-13T18:03:29,92,CRITICAL,REPORTED,
+INC-0056,REPTILE,DISPLACED,Garden Lane,1,no,,Demo Charlie,0771234567,demo@example.com,2026-12-13T18:03:29,16,LOW,REPORTED,
+INC-0057,MAMMAL,TRAPPED,Storm drain on Oak Street,1,no,animal carrier,Demo Bravo,0771234567,demo@example.com,2026-12-13T18:03:29,41,MEDIUM,ASSIGNED,T008
+INC-0058,BIRD,ABANDONED,Primary school playground,4,no,animal carrier,Demo Delta,0771234567,demo@example.com,2026-12-13T18:03:29,39,MEDIUM,REPORTED,
+INC-0059,MAMMAL,INJURED,Highway 5 near the bridge,3,yes,net,Demo Echo,0771234567,demo@example.com,2026-12-13T18:03:29,92,CRITICAL,REPORTED,
+INC-0060,OTHER,DISPLACED,Pond behind the market,12,no,,Demo Foxtrot,0771234567,demo@example.com,2026-12-13T18:03:29,43,MEDIUM,REPORTED,
+INC-0061,REPTILE,TRAPPED,"Warehouse Nine, Industrial Estate",1,yes,snake tongs,Demo Golf,0771234567,demo@example.com,2026-12-13T18:03:29,74,CRITICAL,REPORTED,
+INC-0062,MAMMAL,DISPLACED,Riverside Park,2,no,,Demo Hotel,0771234567,demo@example.com,2026-12-13T18:03:29,35,MEDIUM,ASSIGNED,T008
+INC-0063,OTHER,ABANDONED,hide park,7,yes,ladder,Shanili Senavirathne,0779412579,shanili@gmail.com,2026-12-13T19:19:41,69,HIGH,PENDING_ASSIGNMENT,
+INC-0064,MAMMAL,TRAPPED,"Niwan mawatha,Ginawala",4,no,ladder;net,Amal Rasika,0775352422,amaal@gmail.com,2026-12-13T19:23:19,39,MEDIUM,PENDING_ASSIGNMENT,
+INC-0065,BIRD,INJURED,Rooftop of City Library,2,yes,ladder,Demo Alpha,0771234567,demo@example.com,2026-12-13T19:48:58,92,CRITICAL,REPORTED,
+INC-0066,BIRD,ABANDONED,Primary school playground,4,no,animal carrier,Demo Delta,0771234567,demo@example.com,2026-12-13T19:48:58,39,MEDIUM,REPORTED,
+INC-0067,REPTILE,DISPLACED,Garden Lane,1,no,,Demo Charlie,0771234567,demo@example.com,2026-12-13T19:48:58,16,LOW,REPORTED,
+INC-0068,MAMMAL,TRAPPED,Storm drain on Oak Street,1,no,animal carrier,Demo Bravo,0771234567,demo@example.com,2026-12-13T19:48:58,41,MEDIUM,REPORTED,
+INC-0069,MAMMAL,INJURED,Highway 5 near the bridge,3,yes,net,Demo Echo,0771234567,demo@example.com,2026-12-13T19:48:58,92,CRITICAL,REPORTED,
+INC-0070,OTHER,DISPLACED,Pond behind the market,12,no,,Demo Foxtrot,0771234567,demo@example.com,2026-12-13T19:48:58,43,MEDIUM,REPORTED,
+INC-0071,REPTILE,TRAPPED,"Warehouse Nine, Industrial Estate",1,yes,snake tongs,Demo Golf,0771234567,demo@example.com,2026-12-13T19:48:58,74,CRITICAL,REPORTED,
+INC-0072,MAMMAL,DISPLACED,Riverside Park,2,no,,Demo Hotel,0771234567,demo@example.com,2026-12-13T19:48:58,35,MEDIUM,REPORTED,

@@ -6,11 +6,10 @@ import java.util.Set;
 import wildliferescue.exception.ErrorType;
 import wildliferescue.exception.ValidationException;
 
-/** Life-cycle of a rescue incident. */
 public enum IncidentStatus {
     REPORTED, PENDING_ASSIGNMENT, ASSIGNED, IN_PROGRESS, COMPLETED;
 
-    /** Statuses this status may legally move to. */
+    // Lists the valid next statuses for this incident.
     public Set<IncidentStatus> nextStatuses() {
         switch (this) {
             case REPORTED:           return EnumSet.of(PENDING_ASSIGNMENT, ASSIGNED);
@@ -22,9 +21,7 @@ public enum IncidentStatus {
     }
 
     public boolean canMoveTo(IncidentStatus next) { return nextStatuses().contains(next); }
-    /** True while the incident still needs a team. */
     public boolean isPending() { return this == REPORTED || this == PENDING_ASSIGNMENT; }
-    /** True while a team is working on the incident. */
     public boolean isActive() { return this == ASSIGNED || this == IN_PROGRESS; }
 
     public static IncidentStatus fromString(String text) throws ValidationException {

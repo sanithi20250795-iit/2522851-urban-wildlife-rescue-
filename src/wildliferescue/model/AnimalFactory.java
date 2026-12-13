@@ -4,13 +4,13 @@ import wildliferescue.enums.AnimalType;
 import wildliferescue.exception.ErrorType;
 import wildliferescue.exception.ValidationException;
 
-/** Factory that creates the right Animal subclass for an animal type. */
 public final class AnimalFactory {
-    /** Largest number of animals accepted in one report (guards against typing mistakes such as 10000). */
+
     public static final int MAX_ANIMALS = 1000;
 
     private AnimalFactory() { }
 
+    // Creates the matching animal type after checking the reported count.
     public static Animal create(String typeText, int count) throws ValidationException {
         AnimalType type = AnimalType.fromString(typeText);
         if (count < 1 || count > MAX_ANIMALS) {

@@ -1,7 +1,7 @@
 package wildliferescue.enums;
 
-/** Things an actor can do in the system (maps to the use cases in the use case diagram). */
 public enum Action {
+    // Display names for the available system actions.
     REPORT_INCIDENT("Report incident"),
     VIEW_INCIDENT("View incidents"),
     ASSIGN_TEAM("Assign rescue team"),

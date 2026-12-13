@@ -5,7 +5,6 @@ import wildliferescue.enums.Action;
 import java.util.EnumSet;
 import java.util.Set;
 
-/** General organisation staff member (ID format STxxx): can report and view incidents. */
 public class StaffMember extends Staff {
     private final String email;
     private final String phone;

@@ -1,8 +1,19 @@
 package wildliferescue.exception;
 
-/** Input or data breaks a validation rule (bad report details, animal type, priority, coordinator, team, status or location). The exact kind is given by {@link #getType()}. */
+// Exception thrown when input or data fails validation.
 public class ValidationException extends WildlifeRescueException {
+
     private static final long serialVersionUID = 1L;
-    public ValidationException(ErrorType type, String message) { super(type, message); }
-    public ValidationException(ErrorType type, String message, Throwable cause) { super(type, message, cause); }
+
+    public ValidationException(ErrorType type, String message) {
+        super(type, message);
+    }
+
+    public ValidationException(
+            ErrorType type,
+            String message,
+            Throwable cause
+    ) {
+        super(type, message, cause);
+    }
 }

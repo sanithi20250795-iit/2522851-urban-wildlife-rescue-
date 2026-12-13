@@ -8,10 +8,6 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/**
- * A reported rescue incident. Natural ordering = most urgent first (higher score, then earlier report),
- * which is the Java equivalent of overloading the comparison operators.
- */
 public class RescueIncident implements Comparable<RescueIncident> {
     private final String incidentId;
     private final Animal animal;
@@ -61,7 +57,6 @@ public class RescueIncident implements Comparable<RescueIncident> {
     public synchronized void setStatus(IncidentStatus status) { this.status = status; }
     public synchronized void setAssignedTeamId(String teamId) { this.assignedTeamId = teamId; }
 
-    /** Skills a team needs: animal handling, plus first aid if the animal is injured. */
     public Set<String> getRequiredSkills() {
         Set<String> skills = new LinkedHashSet<>();
         skills.add(animal.getRequiredSkill());
@@ -69,6 +64,7 @@ public class RescueIncident implements Comparable<RescueIncident> {
         return skills;
     }
 
+    // Higher-priority incidents are ordered first.
     @Override public int compareTo(RescueIncident other) {
         int byScore = Integer.compare(other.getPriorityScore(), this.getPriorityScore());
         if (byScore != 0) return byScore;
@@ -81,7 +77,6 @@ public class RescueIncident implements Comparable<RescueIncident> {
     }
     @Override public int hashCode() { return incidentId.toLowerCase().hashCode(); }
 
-    /** One-line summary. The numeric score is only included for the Rescue Coordinator's views. */
     public String toSummary(boolean showScore) {
         String category = getPriority() == null ? "-" : getPriority().name();
         if (showScore) {

@@ -1,6 +1,5 @@
 package wildliferescue.model;
 
-/** Abstract organisation staff actor. Specialised by RescueCoordinator and RescueTeam (generalisation in the use case diagram). */
 public abstract class Staff implements Actor {
     private final String id;
     private final String name;

@@ -2,7 +2,6 @@ package wildliferescue.service;
 
 import wildliferescue.model.RescueTeam;
 
-/** A suitable team together with its suitability score (higher = better). */
 public class TeamMatch implements Comparable<TeamMatch> {
     private final RescueTeam team;
     private final int score;
@@ -12,13 +11,23 @@ public class TeamMatch implements Comparable<TeamMatch> {
         this.score = score;
     }
 
-    public RescueTeam getTeam() { return team; }
-    public int getScore() { return score; }
+    public RescueTeam getTeam() {
+        return team;
+    }
 
-    @Override public int compareTo(TeamMatch o) {
+    public int getScore() {
+        return score;
+    }
+
+    // Sorts by highest score first, then by team ID.
+    @Override
+    public int compareTo(TeamMatch o) {
         int c = Integer.compare(o.score, score);
         return c != 0 ? c : team.getId().compareTo(o.team.getId());
     }
 
-    @Override public String toString() { return team.toString(); }
+    @Override
+    public String toString() {
+        return "Team: " + team;
+    }
 }

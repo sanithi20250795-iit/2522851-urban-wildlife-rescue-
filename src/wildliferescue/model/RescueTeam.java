@@ -13,10 +13,6 @@ import java.util.TreeSet;
 import wildliferescue.exception.AssignmentException;
 import wildliferescue.exception.ErrorType;
 
-/**
- * A rescue team profile. Also an actor (Staff) in the use case diagram.
- * Workload and status are mutable and accessed from several threads, so those methods are synchronized.
- */
 public class RescueTeam extends Staff {
     private final List<String> members;
     private final Set<AnimalType> animalCategories;
@@ -56,12 +52,11 @@ public class RescueTeam extends Staff {
     public boolean hasSkills(Set<String> required) { return skills.containsAll(required); }
     public boolean hasEquipment(Set<Equipment> required) { return equipment.containsAll(required); }
 
-    /** Available means: marked available and still below its maximum workload. */
     public synchronized boolean isAvailable() {
         return status == TeamStatus.AVAILABLE && currentLoad < maxSimultaneousIncidents;
     }
 
-    /** Takes on one more incident. Atomic check-and-increment. */
+    // Checks team capacity and updates its workload.
     public synchronized void assignIncident() throws AssignmentException {
         if (status == TeamStatus.UNAVAILABLE) {
             throw new AssignmentException(ErrorType.TEAM_UNAVAILABLE, "Team " + getId() + " is marked Unavailable.");
@@ -74,7 +69,6 @@ public class RescueTeam extends Staff {
         refreshStatus();
     }
 
-    /** Frees one slot when an incident is completed. */
     public synchronized void releaseIncident() {
         if (currentLoad > 0) currentLoad--;
         refreshStatus();
@@ -90,7 +84,6 @@ public class RescueTeam extends Staff {
         refreshStatus();
     }
 
-    /** Keeps AVAILABLE/ASSIGNED consistent with the workload; UNAVAILABLE is only changed explicitly. */
     public final synchronized void refreshStatus() {
         if (status != TeamStatus.UNAVAILABLE) {
             status = currentLoad >= maxSimultaneousIncidents ? TeamStatus.ASSIGNED : TeamStatus.AVAILABLE;
@@ -98,7 +91,7 @@ public class RescueTeam extends Staff {
     }
 
     @Override public String toString() {
-        return String.format("%s %-22s [%s, load %d/%d] skills=%s equipment=%s", getId(), getName(),
+        return String.format("%s %-22s [%s, load %d/%d] skills. %s equipment. %s", getId(), getName(),
                 getStatus(), getCurrentLoad(), maxSimultaneousIncidents, skills, Equipment.join(equipment, ", "));
     }
 }

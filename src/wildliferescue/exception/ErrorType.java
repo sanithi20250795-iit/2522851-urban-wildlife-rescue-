@@ -1,8 +1,9 @@
 package wildliferescue.exception;
 
-/** The specific kind of problem behind a {@link WildlifeRescueException}. */
+// Defines the categories of errors used throughout the system.
 public enum ErrorType {
-    // ValidationException
+
+    // Validation errors
     INVALID_REPORT,
     INVALID_ANIMAL_TYPE,
     INVALID_PRIORITY,
@@ -11,13 +12,16 @@ public enum ErrorType {
     INVALID_TEAM,
     INVALID_STATUS,
     MISSING_LOCATION,
-    // NotFoundException
+
+    // Not-found errors
     TEAM_NOT_FOUND,
     INCIDENT_NOT_FOUND,
-    // DataFileException
+
+    // File-related errors
     FILE_ERROR,
     INVALID_CSV,
-    // AssignmentException
+
+    // Assignment errors
     TEAM_UNAVAILABLE,
     TEAM_INCOMPATIBLE,
     MISSING_EQUIPMENT,
