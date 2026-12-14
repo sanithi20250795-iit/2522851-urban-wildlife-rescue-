@@ -5346,3 +5346,137 @@ Dec 13, 2026 8:01:19 PM wildliferescue.ui.ConsoleUI staffLogin
 WARNING: Failed staff login for ID ST999
 Dec 13, 2026 8:10:06 PM wildliferescue.ui.ConsoleUI menuLoop
 WARNING: Reporter action failed: Incident INC-0000 was not found.
+Dec 14, 2026 5:34:46 PM wildliferescue.Main main
+INFO: Wildlife Rescue application started. Data location: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T001 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T002 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T003 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T004 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T005 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T006 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T007 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T008 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T009 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T010 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T011 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T012 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T013 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T014 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T015 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T016 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T017 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T018 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T019 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T020 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T021 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T022 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T023 registered successfully.
+Dec 14, 2026 5:34:47 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T024 registered successfully.
+Dec 14, 2026 5:36:52 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 24 team(s) to data\teams.csv
+Dec 14, 2026 5:36:52 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 67 incident(s) to data\incidents.csv
+Dec 14, 2026 5:38:51 PM wildliferescue.ui.ConsoleUI menuLoop
+WARNING: Rescue Coordinator action failed: Team T0112 was not found.
+Dec 14, 2026 5:38:58 PM wildliferescue.io.FileManager writeReport
+INFO: Report written to reports\rescue_report.txt
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0075 reported. Priority MEDIUM, score 39, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0073 reported. Priority MEDIUM, score 41, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0076 reported. Priority LOW, score 16, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0074 reported. Priority CRITICAL, score 92, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0077 reported. Priority CRITICAL, score 92, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0078 reported. Priority MEDIUM, score 43, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0079 reported. Priority CRITICAL, score 74, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.service.IncidentManager reportIncident
+INFO: Incident INC-0080 reported. Priority MEDIUM, score 35, status REPORTED.
+Dec 14, 2026 5:39:55 PM wildliferescue.io.FileManager saveTeams
+INFO: Saved 24 team(s) to data\teams.csv
+Dec 14, 2026 5:39:55 PM wildliferescue.io.FileManager saveIncidents
+INFO: Saved 75 incident(s) to data\incidents.csv
+Dec 14, 2026 5:43:17 PM wildliferescue.io.FileManager saveCoordinators
+INFO: Saved 23 coordinator(s) to data\coordinators.csv
+Dec 14, 2026 5:43:17 PM wildliferescue.ui.ConsoleUI registerNewCoordinator
+INFO: Registered new coordinator RC023
+Dec 14, 2026 5:44:33 PM wildliferescue.ui.ConsoleUI staffLogin
+INFO: Registered new staff member ST023
+Dec 14, 2026 5:54:09 PM wildliferescue.Main main
+INFO: Wildlife Rescue application started. Data location: C:\2nd Year\Object Orientated Development\Projects OOD\2522851-urban-wildlife-rescue\data
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T001 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T002 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T003 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T004 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T005 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T006 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T007 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T008 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T009 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T010 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T011 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T012 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T013 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T014 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T015 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T016 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T017 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T018 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T019 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T020 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T021 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T022 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T023 registered successfully.
+Dec 14, 2026 5:54:09 PM wildliferescue.service.IncidentManager registerTeam
+INFO: Team T024 registered successfully.

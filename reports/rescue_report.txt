@@ -1,5 +1,5 @@
 URBAN WILDLIFE RESCUE REPORT
-Generated on: 2026-12-13 19:48:16
+Generated on: 2026-12-14 17:38:58
 ...................................................................
 
 COMPLETED INCIDENTS
@@ -27,6 +27,8 @@ PENDING INCIDENTS (awaiting a team)
   INC-0048  CRITICAL 92  REPORTED            3 x MAMMAL     Highway 5 near the bridge
   INC-0055  CRITICAL 92  REPORTED            2 x BIRD       Rooftop of City Library
   INC-0059  CRITICAL 92  REPORTED            3 x MAMMAL     Highway 5 near the bridge
+  INC-0065  CRITICAL 92  REPORTED            2 x BIRD       Rooftop of City Library
+  INC-0069  CRITICAL 92  REPORTED            3 x MAMMAL     Highway 5 near the bridge
   INC-0027  CRITICAL 91  REPORTED            45 x MAMMAL    Colombo
   INC-0052  CRITICAL 89  REPORTED            3 x BIRD       near the highway
   INC-0012  CRITICAL 86  PENDING_ASSIGNMENT  1 x REPTILE    Main road near Ja-Ela
@@ -36,6 +38,7 @@ PENDING INCIDENTS (awaiting a team)
   INC-0037  CRITICAL 74  REPORTED            1 x REPTILE    Warehouse Nine, Industrial Estate
   INC-0050  CRITICAL 74  REPORTED            1 x REPTILE    Warehouse Nine, Industrial Estate
   INC-0061  CRITICAL 74  REPORTED            1 x REPTILE    Warehouse Nine, Industrial Estate
+  INC-0071  CRITICAL 74  REPORTED            1 x REPTILE    Warehouse Nine, Industrial Estate
   INC-0063  HIGH     69  PENDING_ASSIGNMENT  7 x OTHER      hide park
   INC-0014  HIGH     68  PENDING_ASSIGNMENT  1 x MAMMAL     Abandoned building, Colombo
   INC-0016  HIGH     66  PENDING_ASSIGNMENT  1 x REPTILE    Inside house kitchen, Kiribathgoda
@@ -46,19 +49,23 @@ PENDING INCIDENTS (awaiting a team)
   INC-0036  MEDIUM   43  REPORTED            12 x OTHER     Pond behind the market
   INC-0049  MEDIUM   43  REPORTED            12 x OTHER     Pond behind the market
   INC-0060  MEDIUM   43  REPORTED            12 x OTHER     Pond behind the market
+  INC-0070  MEDIUM   43  REPORTED            12 x OTHER     Pond behind the market
   INC-0002  MEDIUM   41  REPORTED            1 x MAMMAL     Storm drain on Oak Street
   INC-0032  MEDIUM   41  REPORTED            1 x MAMMAL     Storm drain on Oak Street
   INC-0042  MEDIUM   41  REPORTED            3 x OTHER      wertyui
   INC-0044  MEDIUM   41  REPORTED            1 x MAMMAL     Storm drain on Oak Street
+  INC-0068  MEDIUM   41  REPORTED            1 x MAMMAL     Storm drain on Oak Street
   INC-0026  MEDIUM   39  PENDING_ASSIGNMENT  5 x REPTILE    one lake road
   INC-0046  MEDIUM   39  REPORTED            4 x BIRD       Primary school playground
   INC-0058  MEDIUM   39  REPORTED            4 x BIRD       Primary school playground
   INC-0064  MEDIUM   39  PENDING_ASSIGNMENT  4 x MAMMAL     Niwan mawatha,Ginawala
+  INC-0066  MEDIUM   39  REPORTED            4 x BIRD       Primary school playground
   INC-0004  MEDIUM   38  REPORTED            400 x BIRD     kelaniya
   INC-0010  MEDIUM   38  PENDING_ASSIGNMENT  12 x BIRD      Public park, Colombo 07
   INC-0040  MEDIUM   37  REPORTED            9 x REPTILE    near the lake
   INC-0038  MEDIUM   35  PENDING_ASSIGNMENT  2 x MAMMAL     Riverside Park
   INC-0051  MEDIUM   35  REPORTED            2 x MAMMAL     Riverside Park
+  INC-0072  MEDIUM   35  REPORTED            2 x MAMMAL     Riverside Park
   INC-0025  MEDIUM   32  REPORTED            6 x OTHER      near the bolgoda lake
   INC-0053  LOW      25  REPORTED            5 x OTHER      lake near nuwara
   INC-0020  LOW      20  PENDING_ASSIGNMENT  3 x REPTILE    Near paddy field, Biyagama
@@ -66,10 +73,11 @@ PENDING INCIDENTS (awaiting a team)
   INC-0034  LOW      16  REPORTED            1 x REPTILE    Garden Lane
   INC-0047  LOW      16  REPORTED            1 x REPTILE    Garden Lane
   INC-0056  LOW      16  REPORTED            1 x REPTILE    Garden Lane
+  INC-0067  LOW      16  REPORTED            1 x REPTILE    Garden Lane
 
 SUMMARY
-  Total incidents : 59
+  Total incidents : 67
   Completed       : 3
-  Pending         : 46
+  Pending         : 54
   Active          : 10
 
